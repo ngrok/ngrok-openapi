@@ -80,9 +80,14 @@ paths:
       summary: Create
       description: >
         Create a new access token. The token value is returned only in this response and can't be retrieved later. If you lose it, create a new token.
+
+
+        **Required scopes:** `credentials:write`
       tags:
         - PersonalAccessTokens
       operationId: PersonalAccessTokensCreate
+      x-required-scopes:
+        - "credentials:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
       requestBody:
@@ -106,9 +111,14 @@ paths:
       summary: List
       description: >
         List all access tokens for this account
+
+
+        **Required scopes:** `credentials:read`
       tags:
         - PersonalAccessTokens
       operationId: PersonalAccessTokensList
+      x-required-scopes:
+        - "credentials:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: before_id
@@ -151,9 +161,14 @@ paths:
       summary: Delete
       description: >
         Delete an access token by ID. The token stops working within about two minutes and disappears from Get/List, but is not permanently removed -- it may be restored by an ngrok operator as part of a support request.
+
+
+        **Required scopes:** `credentials:write`
       tags:
         - PersonalAccessTokens
       operationId: PersonalAccessTokensDelete
+      x-required-scopes:
+        - "credentials:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -175,9 +190,14 @@ paths:
       summary: Get
       description: >
         Get an access token by ID.
+
+
+        **Required scopes:** `credentials:read`
       tags:
         - PersonalAccessTokens
       operationId: PersonalAccessTokensGet
+      x-required-scopes:
+        - "credentials:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -203,9 +223,15 @@ paths:
       summary: Update
       description: >
         Update the description or scopes of an access token by ID.
+
+
+        **Required scopes:** `credentials:read`, `credentials:write`
       tags:
         - PersonalAccessTokens
       operationId: PersonalAccessTokensUpdate
+      x-required-scopes:
+        - "credentials:read"
+        - "credentials:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -237,9 +263,14 @@ paths:
       summary: Revoke
       description: >
         Revoke an access token by ID. The token stops working within about two minutes. Unlike Delete, a revoked token remains visible in Get/List responses.
+
+
+        **Required scopes:** `credentials:write`
       tags:
         - PersonalAccessTokens
       operationId: PersonalAccessTokensRevoke
+      x-required-scopes:
+        - "credentials:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -267,9 +298,14 @@ paths:
       summary: Create
       description: >
         Create a new Agent Ingress. The ngrok agent can be configured to connect to ngrok via the new set of addresses on the returned Agent Ingress.
+
+
+        **Required scopes:** `agent-ingresses:write`
       tags:
         - AgentIngresses
       operationId: AgentIngressesCreate
+      x-required-scopes:
+        - "agent-ingresses:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
       requestBody:
@@ -338,9 +374,14 @@ paths:
       summary: Delete
       description: >
         Delete an Agent Ingress by ID
+
+
+        **Required scopes:** `agent-ingresses:write`
       tags:
         - AgentIngresses
       operationId: AgentIngressesDelete
+      x-required-scopes:
+        - "agent-ingresses:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -390,9 +431,14 @@ paths:
       summary: Update
       description: >
         Update attributes of an Agent Ingress by ID.
+
+
+        **Required scopes:** `agent-ingresses:write`
       tags:
         - AgentIngresses
       operationId: AgentIngressesUpdate
+      x-required-scopes:
+        - "agent-ingresses:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -448,9 +494,14 @@ paths:
       summary: List
       description: >
         List all API keys owned by this account
+
+
+        **Required scopes:** `api-keys:read`
       tags:
         - APIKeys
       operationId: ApiKeysList
+      x-required-scopes:
+        - "api-keys:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: before_id
@@ -493,9 +544,14 @@ paths:
       summary: Delete
       description: >
         Delete an API key by ID
+
+
+        **Required scopes:** `api-keys:write`
       tags:
         - APIKeys
       operationId: ApiKeysDelete
+      x-required-scopes:
+        - "api-keys:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -545,9 +601,14 @@ paths:
       summary: Update
       description: >
         Update attributes of an API key by ID.
+
+
+        **Required scopes:** `api-keys:write`
       tags:
         - APIKeys
       operationId: ApiKeysUpdate
+      x-required-scopes:
+        - "api-keys:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -609,9 +670,14 @@ paths:
       summary: Get
       description: >
         Get an application session by ID.
+
+
+        **Required scopes:** `app-sessions:read`
       tags:
         - ApplicationSessions
       operationId: ApplicationSessionsGet
+      x-required-scopes:
+        - "app-sessions:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -637,9 +703,15 @@ paths:
       summary: Delete
       description: >
         Delete an application session by ID.
+
+
+        **Required scopes:** `app-sessions:read`, `app-sessions:write`
       tags:
         - ApplicationSessions
       operationId: ApplicationSessionsDelete
+      x-required-scopes:
+        - "app-sessions:read"
+        - "app-sessions:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -662,9 +734,14 @@ paths:
       summary: List
       description: >
         List all application users for this account.
+
+
+        **Required scopes:** `app-users:read`
       tags:
         - ApplicationUsers
       operationId: ApplicationUsersList
+      x-required-scopes:
+        - "app-users:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: before_id
@@ -694,9 +771,14 @@ paths:
       summary: Get
       description: >
         Get an application user by ID.
+
+
+        **Required scopes:** `app-users:read`
       tags:
         - ApplicationUsers
       operationId: ApplicationUsersGet
+      x-required-scopes:
+        - "app-users:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -722,9 +804,15 @@ paths:
       summary: Delete
       description: >
         Delete an application user by ID.
+
+
+        **Required scopes:** `app-users:read`, `app-users:write`
       tags:
         - ApplicationUsers
       operationId: ApplicationUsersDelete
+      x-required-scopes:
+        - "app-users:read"
+        - "app-users:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -747,9 +835,14 @@ paths:
       summary: List
       description: >
         List all online tunnel sessions running on this account.
+
+
+        **Required scopes:** `tunnel-sessions:read`
       tags:
         - TunnelSessions
       operationId: TunnelSessionsList
+      x-required-scopes:
+        - "tunnel-sessions:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: before_id
@@ -792,9 +885,14 @@ paths:
       summary: Get
       description: >
         Get the detailed status of a tunnel session by ID
+
+
+        **Required scopes:** `tunnel-sessions:read`
       tags:
         - TunnelSessions
       operationId: TunnelSessionsGet
+      x-required-scopes:
+        - "tunnel-sessions:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -821,9 +919,15 @@ paths:
       summary: Restart
       description: >
         Issues a command instructing the ngrok agent to restart. The agent restarts itself by calling exec() on platforms that support it. This operation is notably not supported on Windows. When an agent restarts, it reconnects with a new tunnel session ID.
+
+
+        **Required scopes:** `tunnel-sessions:manage`, `tunnel-sessions:read`
       tags:
         - TunnelSessions
       operationId: TunnelSessionsRestart
+      x-required-scopes:
+        - "tunnel-sessions:manage"
+        - "tunnel-sessions:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -851,9 +955,15 @@ paths:
       summary: Stop
       description: >
         Issues a command instructing the ngrok agent that started this tunnel session to exit.
+
+
+        **Required scopes:** `tunnel-sessions:manage`, `tunnel-sessions:read`
       tags:
         - TunnelSessions
       operationId: TunnelSessionsStop
+      x-required-scopes:
+        - "tunnel-sessions:manage"
+        - "tunnel-sessions:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -881,9 +991,15 @@ paths:
       summary: Update
       description: >
         Issues a command instructing the ngrok agent to update itself to the latest version. After this call completes successfully, the ngrok agent will be in the update process. A caller should wait some amount of time to allow the update to complete (at least 10 seconds) before making a call to the Restart endpoint to request that the agent restart itself to start using the new code. This call will never update an ngrok agent to a new major version which could cause breaking compatibility issues. If you wish to update to a new major version, that must be done manually. Still, please be aware that updating your ngrok agent could break your integration. This call will fail in any of the following circumstances: there is no update available the ngrok agent's configuration disabled update checks the agent is currently in process of updating the agent has already successfully updated but has not yet been restarted
+
+
+        **Required scopes:** `tunnel-sessions:manage`, `tunnel-sessions:read`
       tags:
         - TunnelSessions
       operationId: TunnelSessionsUpdate
+      x-required-scopes:
+        - "tunnel-sessions:manage"
+        - "tunnel-sessions:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -909,9 +1025,14 @@ paths:
       summary: Create
       description: >
         Create a new Failover backend
+
+
+        **Required scopes:** `endpoints:write`
       tags:
         - FailoverBackends
       operationId: FailoverBackendsCreate
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
       requestBody:
@@ -967,9 +1088,14 @@ paths:
       summary: Delete
       description: >
         Delete a Failover backend by ID.
+
+
+        **Required scopes:** `endpoints:write`
       tags:
         - FailoverBackends
       operationId: FailoverBackendsDelete
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -1019,9 +1145,14 @@ paths:
       summary: Update
       description: >
         Update Failover backend by ID
+
+
+        **Required scopes:** `endpoints:write`
       tags:
         - FailoverBackends
       operationId: FailoverBackendsUpdate
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -1049,9 +1180,13 @@ paths:
   /backends/http_response:
     post:
       summary: Create
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - HTTPResponseBackends
       operationId: HttpResponseBackendsCreate
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
       requestBody:
@@ -1101,9 +1236,13 @@ paths:
   /backends/http_response/{id}:
     delete:
       summary: Delete
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - HTTPResponseBackends
       operationId: HttpResponseBackendsDelete
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -1147,9 +1286,13 @@ paths:
           $ref: "#/components/responses/Error"
     patch:
       summary: Update
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - HTTPResponseBackends
       operationId: HttpResponseBackendsUpdate
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -1178,9 +1321,14 @@ paths:
       summary: Create
       description: >
         Create a new static backend
+
+
+        **Required scopes:** `endpoints:write`
       tags:
         - StaticBackends
       operationId: StaticBackendsCreate
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
       requestBody:
@@ -1236,9 +1384,14 @@ paths:
       summary: Delete
       description: >
         Delete a static backend by ID.
+
+
+        **Required scopes:** `endpoints:write`
       tags:
         - StaticBackends
       operationId: StaticBackendsDelete
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -1288,9 +1441,14 @@ paths:
       summary: Update
       description: >
         Update static backend by ID
+
+
+        **Required scopes:** `endpoints:write`
       tags:
         - StaticBackends
       operationId: StaticBackendsUpdate
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -1320,9 +1478,15 @@ paths:
       summary: Create
       description: >
         Create a new TunnelGroup backend
+
+
+        **Required scopes:** `endpoints:write`, `tunnels:read`
       tags:
         - TunnelGroupBackends
       operationId: TunnelGroupBackendsCreate
+      x-required-scopes:
+        - "endpoints:write"
+        - "tunnels:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
       requestBody:
@@ -1346,9 +1510,14 @@ paths:
       summary: List
       description: >
         List all TunnelGroup backends on this account
+
+
+        **Required scopes:** `tunnels:read`
       tags:
         - TunnelGroupBackends
       operationId: TunnelGroupBackendsList
+      x-required-scopes:
+        - "tunnels:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: before_id
@@ -1378,9 +1547,14 @@ paths:
       summary: Delete
       description: >
         Delete a TunnelGroup backend by ID.
+
+
+        **Required scopes:** `endpoints:write`
       tags:
         - TunnelGroupBackends
       operationId: TunnelGroupBackendsDelete
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -1402,9 +1576,14 @@ paths:
       summary: Get
       description: >
         Get detailed information about a TunnelGroup backend by ID
+
+
+        **Required scopes:** `tunnels:read`
       tags:
         - TunnelGroupBackends
       operationId: TunnelGroupBackendsGet
+      x-required-scopes:
+        - "tunnels:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -1430,9 +1609,15 @@ paths:
       summary: Update
       description: >
         Update TunnelGroup backend by ID
+
+
+        **Required scopes:** `endpoints:write`, `tunnels:read`
       tags:
         - TunnelGroupBackends
       operationId: TunnelGroupBackendsUpdate
+      x-required-scopes:
+        - "endpoints:write"
+        - "tunnels:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -1462,9 +1647,14 @@ paths:
       summary: Create
       description: >
         Create a new Weighted backend
+
+
+        **Required scopes:** `endpoints:write`
       tags:
         - WeightedBackends
       operationId: WeightedBackendsCreate
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
       requestBody:
@@ -1520,9 +1710,14 @@ paths:
       summary: Delete
       description: >
         Delete a Weighted backend by ID.
+
+
+        **Required scopes:** `endpoints:write`
       tags:
         - WeightedBackends
       operationId: WeightedBackendsDelete
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -1572,9 +1767,14 @@ paths:
       summary: Update
       description: >
         Update Weighted backend by ID
+
+
+        **Required scopes:** `endpoints:write`
       tags:
         - WeightedBackends
       operationId: WeightedBackendsUpdate
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -1604,9 +1804,14 @@ paths:
       summary: Create
       description: >
         Create a new bot user
+
+
+        **Required scopes:** `service-users:write`
       tags:
         - BotUsers
       operationId: BotUsersCreate
+      x-required-scopes:
+        - "service-users:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
       requestBody:
@@ -1630,9 +1835,14 @@ paths:
       summary: List
       description: >
         List all bot users in this account.
+
+
+        **Required scopes:** `service-users:read`
       tags:
         - BotUsers
       operationId: BotUsersList
+      x-required-scopes:
+        - "service-users:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: before_id
@@ -1714,9 +1924,14 @@ paths:
       summary: Update
       description: >
         Update attributes of a bot user by ID.
+
+
+        **Required scopes:** `service-users:write`
       tags:
         - BotUsers
       operationId: BotUsersUpdate
+      x-required-scopes:
+        - "service-users:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -1746,9 +1961,14 @@ paths:
       summary: Create
       description: >
         Upload a new Certificate Authority
+
+
+        **Required scopes:** `certificate-authorities:write`
       tags:
         - CertificateAuthorities
       operationId: CertificateAuthoritiesCreate
+      x-required-scopes:
+        - "certificate-authorities:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
       requestBody:
@@ -1772,9 +1992,14 @@ paths:
       summary: List
       description: >
         List all Certificate Authority on this account
+
+
+        **Required scopes:** `certificate-authorities:read`
       tags:
         - CertificateAuthorities
       operationId: CertificateAuthoritiesList
+      x-required-scopes:
+        - "certificate-authorities:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: before_id
@@ -1817,9 +2042,14 @@ paths:
       summary: Delete
       description: >
         Delete a Certificate Authority
+
+
+        **Required scopes:** `certificate-authorities:write`
       tags:
         - CertificateAuthorities
       operationId: CertificateAuthoritiesDelete
+      x-required-scopes:
+        - "certificate-authorities:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -1869,9 +2099,14 @@ paths:
       summary: Update
       description: >
         Update attributes of a Certificate Authority by ID
+
+
+        **Required scopes:** `certificate-authorities:write`
       tags:
         - CertificateAuthorities
       operationId: CertificateAuthoritiesUpdate
+      x-required-scopes:
+        - "certificate-authorities:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -1927,9 +2162,14 @@ paths:
       summary: List
       description: >
         List all tunnel authtoken credentials on this account
+
+
+        **Required scopes:** `credentials:read`
       tags:
         - Credentials
       operationId: CredentialsList
+      x-required-scopes:
+        - "credentials:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: before_id
@@ -1972,9 +2212,14 @@ paths:
       summary: Delete
       description: >
         Delete a tunnel authtoken credential by ID
+
+
+        **Required scopes:** `credentials:write`
       tags:
         - Credentials
       operationId: CredentialsDelete
+      x-required-scopes:
+        - "credentials:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -2024,9 +2269,14 @@ paths:
       summary: Update
       description: >
         Update attributes of an tunnel authtoken credential by ID
+
+
+        **Required scopes:** `credentials:write`
       tags:
         - Credentials
       operationId: CredentialsUpdate
+      x-required-scopes:
+        - "credentials:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -2056,9 +2306,14 @@ paths:
       summary: Create
       description: >
         Create an HTTPS Edge Route
+
+
+        **Required scopes:** `endpoints:write`
       tags:
         - EdgesHTTPSRoutes
       operationId: EdgesHttpsRoutesCreate
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: edge_id
@@ -2165,9 +2420,14 @@ paths:
       summary: Delete
       description: >
         Delete an HTTPS Edge Route by ID
+
+
+        **Required scopes:** `endpoints:write`
       tags:
         - EdgesHTTPSRoutes
       operationId: EdgesHttpsRoutesDelete
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: edge_id
@@ -2392,9 +2652,13 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - HTTPSEdgeMutualTLSModule
       operationId: HttpsEdgeMutualTlsModuleDelete
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -2467,9 +2731,13 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - HTTPSEdgeTLSTerminationModule
       operationId: HttpsEdgeTlsTerminationModuleDelete
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -2554,9 +2822,13 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - EdgeRouteBackendModule
       operationId: EdgeRouteBackendModuleDelete
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: edge_id
@@ -2648,9 +2920,13 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - EdgeRouteIPRestrictionModule
       operationId: EdgeRouteIpRestrictionModuleDelete
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: edge_id
@@ -2742,9 +3018,13 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - EdgeRouteRequestHeadersModule
       operationId: EdgeRouteRequestHeadersModuleDelete
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: edge_id
@@ -2836,9 +3116,13 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - EdgeRouteResponseHeadersModule
       operationId: EdgeRouteResponseHeadersModuleDelete
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: edge_id
@@ -2930,9 +3214,13 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - EdgeRouteCompressionModule
       operationId: EdgeRouteCompressionModuleDelete
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: edge_id
@@ -3024,9 +3312,13 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - EdgeRouteCircuitBreakerModule
       operationId: EdgeRouteCircuitBreakerModuleDelete
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: edge_id
@@ -3118,9 +3410,13 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - EdgeRouteWebhookVerificationModule
       operationId: EdgeRouteWebhookVerificationModuleDelete
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: edge_id
@@ -3212,9 +3508,13 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - EdgeRouteOAuthModule
       operationId: EdgeRouteOAuthModuleDelete
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: edge_id
@@ -3306,9 +3606,13 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - EdgeRouteSAMLModule
       operationId: EdgeRouteSamlModuleDelete
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: edge_id
@@ -3400,9 +3704,13 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - EdgeRouteOIDCModule
       operationId: EdgeRouteOidcModuleDelete
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: edge_id
@@ -3494,9 +3802,13 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - EdgeRouteWebsocketTCPConverterModule
       operationId: EdgeRouteWebsocketTcpConverterModuleDelete
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: edge_id
@@ -3588,9 +3900,13 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - EdgeRouteUserAgentFilterModule
       operationId: EdgeRouteUserAgentFilterModuleDelete
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: edge_id
@@ -3682,9 +3998,13 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - EdgeRouteTrafficPolicyModule
       operationId: EdgeRouteTrafficPolicyModuleDelete
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: edge_id
@@ -3908,9 +4228,13 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - TCPEdgeBackendModule
       operationId: TcpEdgeBackendModuleDelete
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -3983,9 +4307,13 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - TCPEdgeIPRestrictionModule
       operationId: TcpEdgeIpRestrictionModuleDelete
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -4058,9 +4386,13 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - TCPEdgeTrafficPolicyModule
       operationId: TcpEdgeTrafficPolicyModuleDelete
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -4277,9 +4609,13 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - TLSEdgeBackendModule
       operationId: TlsEdgeBackendModuleDelete
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -4352,9 +4688,13 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - TLSEdgeIPRestrictionModule
       operationId: TlsEdgeIpRestrictionModuleDelete
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -4427,9 +4767,13 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - TLSEdgeMutualTLSModule
       operationId: TlsEdgeMutualTlsModuleDelete
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -4502,9 +4846,13 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - TLSEdgeTLSTerminationModule
       operationId: TlsEdgeTlsTerminationModuleDelete
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -4577,9 +4925,13 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - TLSEdgeTrafficPolicyModule
       operationId: TlsEdgeTrafficPolicyModuleDelete
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -4601,9 +4953,17 @@ paths:
       summary: Create
       description: >
         Create an endpoint, currently available only for Cloud Endpoints
+
+
+        **Required scopes:** `endpoints:write`, and `domains:write` when ngrok must reserve a new domain for a public HTTP, HTTPS, or TLS endpoint, because no domain or wildcard reservation on the account covers the hostname
       tags:
         - Endpoints
       operationId: EndpointsCreate
+      x-required-scopes:
+        - "endpoints:write"
+      x-conditional-scopes:
+        - scope: "domains:write"
+          when: "ngrok must reserve a new domain for a public HTTP, HTTPS, or TLS endpoint, because no domain or wildcard reservation on the account covers the hostname"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
       requestBody:
@@ -4627,9 +4987,14 @@ paths:
       summary: List
       description: >
         List all active endpoints on the account
+
+
+        **Required scopes:** `endpoints:read`
       tags:
         - Endpoints
       operationId: EndpointsList
+      x-required-scopes:
+        - "endpoints:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: before_id
@@ -4672,9 +5037,14 @@ paths:
       summary: Get
       description: >
         Get the status of an endpoint by ID
+
+
+        **Required scopes:** `endpoints:read`
       tags:
         - Endpoints
       operationId: EndpointsGet
+      x-required-scopes:
+        - "endpoints:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -4700,9 +5070,17 @@ paths:
       summary: Update
       description: >
         Update an Endpoint by ID, currently available only for Cloud Endpoints
+
+
+        **Required scopes:** `endpoints:write`, and `domains:write` when ngrok must reserve a new domain for a public HTTP, HTTPS, or TLS endpoint, because no domain or wildcard reservation on the account covers the hostname
       tags:
         - Endpoints
       operationId: EndpointsUpdate
+      x-required-scopes:
+        - "endpoints:write"
+      x-conditional-scopes:
+        - scope: "domains:write"
+          when: "ngrok must reserve a new domain for a public HTTP, HTTPS, or TLS endpoint, because no domain or wildcard reservation on the account covers the hostname"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -4733,9 +5111,14 @@ paths:
       summary: Delete
       description: >
         Delete an Endpoint by ID, currently available only for Cloud Endpoints
+
+
+        **Required scopes:** `endpoints:write`
       tags:
         - Endpoints
       operationId: EndpointsDelete
+      x-required-scopes:
+        - "endpoints:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -4758,9 +5141,14 @@ paths:
       summary: Create
       description: >
         Create a new Event Destination. It will not apply to anything until it is associated with an Event Subscription.
+
+
+        **Required scopes:** `events:write`
       tags:
         - EventDestinations
       operationId: EventDestinationsCreate
+      x-required-scopes:
+        - "events:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
       requestBody:
@@ -4784,9 +5172,14 @@ paths:
       summary: List
       description: >
         List all Event Destinations on this account.
+
+
+        **Required scopes:** `events:read`
       tags:
         - EventDestinations
       operationId: EventDestinationsList
+      x-required-scopes:
+        - "events:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: before_id
@@ -4829,9 +5222,15 @@ paths:
       summary: Delete
       description: >
         Delete an Event Destination. If the Event Destination is still referenced by an Event Subscription.
+
+
+        **Required scopes:** `events:read`, `events:write`
       tags:
         - EventDestinations
       operationId: EventDestinationsDelete
+      x-required-scopes:
+        - "events:read"
+        - "events:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -4853,9 +5252,14 @@ paths:
       summary: Get
       description: >
         Get detailed information about an Event Destination by ID.
+
+
+        **Required scopes:** `events:read`
       tags:
         - EventDestinations
       operationId: EventDestinationsGet
+      x-required-scopes:
+        - "events:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -4881,9 +5285,15 @@ paths:
       summary: Update
       description: >
         Update attributes of an Event Destination.
+
+
+        **Required scopes:** `events:read`, `events:write`
       tags:
         - EventDestinations
       operationId: EventDestinationsUpdate
+      x-required-scopes:
+        - "events:read"
+        - "events:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -4915,9 +5325,14 @@ paths:
       summary: Create
       description: >
         Create an Event Subscription.
+
+
+        **Required scopes:** `events:write`
       tags:
         - EventSubscriptions
       operationId: EventSubscriptionsCreate
+      x-required-scopes:
+        - "events:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
       requestBody:
@@ -4941,9 +5356,14 @@ paths:
       summary: List
       description: >
         List this Account's Event Subscriptions.
+
+
+        **Required scopes:** `events:read`
       tags:
         - EventSubscriptions
       operationId: EventSubscriptionsList
+      x-required-scopes:
+        - "events:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: before_id
@@ -4986,9 +5406,15 @@ paths:
       summary: Delete
       description: >
         Delete an Event Subscription.
+
+
+        **Required scopes:** `events:read`, `events:write`
       tags:
         - EventSubscriptions
       operationId: EventSubscriptionsDelete
+      x-required-scopes:
+        - "events:read"
+        - "events:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -5010,9 +5436,14 @@ paths:
       summary: Get
       description: >
         Get an Event Subscription by ID.
+
+
+        **Required scopes:** `events:read`
       tags:
         - EventSubscriptions
       operationId: EventSubscriptionsGet
+      x-required-scopes:
+        - "events:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -5038,9 +5469,15 @@ paths:
       summary: Update
       description: >
         Update an Event Subscription.
+
+
+        **Required scopes:** `events:read`, `events:write`
       tags:
         - EventSubscriptions
       operationId: EventSubscriptionsUpdate
+      x-required-scopes:
+        - "events:read"
+        - "events:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -5072,9 +5509,14 @@ paths:
       summary: Create
       description: >
         Add an additional type for which this event subscription will trigger
+
+
+        **Required scopes:** `events:write`
       tags:
         - EventSources
       operationId: EventSourcesCreate
+      x-required-scopes:
+        - "events:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: subscription_id
@@ -5105,9 +5547,14 @@ paths:
       summary: List
       description: >
         List the types for which this event subscription will trigger
+
+
+        **Required scopes:** `events:read`
       tags:
         - EventSources
       operationId: EventSourcesList
+      x-required-scopes:
+        - "events:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: subscription_id
@@ -5134,9 +5581,14 @@ paths:
       summary: Delete
       description: >
         Remove a type for which this event subscription will trigger
+
+
+        **Required scopes:** `events:write`
       tags:
         - EventSources
       operationId: EventSourcesDelete
+      x-required-scopes:
+        - "events:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: subscription_id
@@ -5165,9 +5617,14 @@ paths:
       summary: Get
       description: >
         Get the details for a given type that triggers for the given event subscription
+
+
+        **Required scopes:** `events:read`
       tags:
         - EventSources
       operationId: EventSourcesGet
+      x-required-scopes:
+        - "events:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: subscription_id
@@ -5200,9 +5657,14 @@ paths:
       summary: Update
       description: >
         Update the type for which this event subscription will trigger
+
+
+        **Required scopes:** `events:write`
       tags:
         - EventSources
       operationId: EventSourcesUpdate
+      x-required-scopes:
+        - "events:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: subscription_id
@@ -5241,9 +5703,14 @@ paths:
       summary: Create
       description: >
         Create a new IP policy. It will not apply to any traffic until you associate to a traffic source via an endpoint configuration or IP restriction.
+
+
+        **Required scopes:** `ip-policies:write`
       tags:
         - IPPolicies
       operationId: IpPoliciesCreate
+      x-required-scopes:
+        - "ip-policies:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
       requestBody:
@@ -5267,9 +5734,14 @@ paths:
       summary: List
       description: >
         List all IP policies on this account
+
+
+        **Required scopes:** `ip-policies:read`
       tags:
         - IPPolicies
       operationId: IpPoliciesList
+      x-required-scopes:
+        - "ip-policies:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: before_id
@@ -5312,9 +5784,15 @@ paths:
       summary: Delete
       description: >
         Delete an IP policy. If the IP policy is referenced by another object for the purposes of traffic restriction it will be treated as if the IP policy remains but has zero rules.
+
+
+        **Required scopes:** `ip-policies:read`, `ip-policies:write`
       tags:
         - IPPolicies
       operationId: IpPoliciesDelete
+      x-required-scopes:
+        - "ip-policies:read"
+        - "ip-policies:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -5336,9 +5814,14 @@ paths:
       summary: Get
       description: >
         Get detailed information about an IP policy by ID.
+
+
+        **Required scopes:** `ip-policies:read`
       tags:
         - IPPolicies
       operationId: IpPoliciesGet
+      x-required-scopes:
+        - "ip-policies:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -5364,9 +5847,15 @@ paths:
       summary: Update
       description: >
         Update attributes of an IP policy by ID
+
+
+        **Required scopes:** `ip-policies:read`, `ip-policies:write`
       tags:
         - IPPolicies
       operationId: IpPoliciesUpdate
+      x-required-scopes:
+        - "ip-policies:read"
+        - "ip-policies:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -5396,9 +5885,14 @@ paths:
       summary: Create
       description: >
         Create a new IP policy rule attached to an IP Policy.
+
+
+        **Required scopes:** `ip-policies:write`
       tags:
         - IPPolicyRules
       operationId: IpPolicyRulesCreate
+      x-required-scopes:
+        - "ip-policies:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
       requestBody:
@@ -5422,9 +5916,14 @@ paths:
       summary: List
       description: >
         List all IP policy rules on this account
+
+
+        **Required scopes:** `ip-policies:read`
       tags:
         - IPPolicyRules
       operationId: IpPolicyRulesList
+      x-required-scopes:
+        - "ip-policies:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: before_id
@@ -5467,9 +5966,15 @@ paths:
       summary: Delete
       description: >
         Delete an IP policy rule.
+
+
+        **Required scopes:** `ip-policies:read`, `ip-policies:write`
       tags:
         - IPPolicyRules
       operationId: IpPolicyRulesDelete
+      x-required-scopes:
+        - "ip-policies:read"
+        - "ip-policies:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -5491,9 +5996,14 @@ paths:
       summary: Get
       description: >
         Get detailed information about an IP policy rule by ID.
+
+
+        **Required scopes:** `ip-policies:read`
       tags:
         - IPPolicyRules
       operationId: IpPolicyRulesGet
+      x-required-scopes:
+        - "ip-policies:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -5519,9 +6029,15 @@ paths:
       summary: Update
       description: >
         Update attributes of an IP policy rule by ID
+
+
+        **Required scopes:** `ip-policies:read`, `ip-policies:write`
       tags:
         - IPPolicyRules
       operationId: IpPolicyRulesUpdate
+      x-required-scopes:
+        - "ip-policies:read"
+        - "ip-policies:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -5551,9 +6067,14 @@ paths:
       summary: Create
       description: >
         Create a new IP restriction
+
+
+        **Required scopes:** `ip-restrictions:write`
       tags:
         - IPRestrictions
       operationId: IpRestrictionsCreate
+      x-required-scopes:
+        - "ip-restrictions:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
       requestBody:
@@ -5622,9 +6143,15 @@ paths:
       summary: Delete
       description: >
         Delete an IP restriction
+
+
+        **Required scopes:** `ip-restrictions:read`, `ip-restrictions:write`
       tags:
         - IPRestrictions
       operationId: IpRestrictionsDelete
+      x-required-scopes:
+        - "ip-restrictions:read"
+        - "ip-restrictions:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -5646,9 +6173,14 @@ paths:
       summary: Get
       description: >
         Get detailed information about an IP restriction
+
+
+        **Required scopes:** `ip-restrictions:read`
       tags:
         - IPRestrictions
       operationId: IpRestrictionsGet
+      x-required-scopes:
+        - "ip-restrictions:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -5674,9 +6206,15 @@ paths:
       summary: Update
       description: >
         Update attributes of an IP restriction by ID
+
+
+        **Required scopes:** `ip-restrictions:read`, `ip-restrictions:write`
       tags:
         - IPRestrictions
       operationId: IpRestrictionsUpdate
+      x-required-scopes:
+        - "ip-restrictions:read"
+        - "ip-restrictions:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -5706,9 +6244,14 @@ paths:
       summary: Create
       description: >
         Create a new reserved address.
+
+
+        **Required scopes:** `tcp-addrs:write`
       tags:
         - ReservedAddrs
       operationId: ReservedAddrsCreate
+      x-required-scopes:
+        - "tcp-addrs:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
       requestBody:
@@ -5732,9 +6275,14 @@ paths:
       summary: List
       description: >
         List all reserved addresses on this account.
+
+
+        **Required scopes:** `tcp-addrs:read`
       tags:
         - ReservedAddrs
       operationId: ReservedAddrsList
+      x-required-scopes:
+        - "tcp-addrs:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: before_id
@@ -5777,9 +6325,15 @@ paths:
       summary: Delete
       description: >
         Delete a reserved address.
+
+
+        **Required scopes:** `tcp-addrs:read`, `tcp-addrs:write`
       tags:
         - ReservedAddrs
       operationId: ReservedAddrsDelete
+      x-required-scopes:
+        - "tcp-addrs:read"
+        - "tcp-addrs:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -5801,9 +6355,14 @@ paths:
       summary: Get
       description: >
         Get the details of a reserved address.
+
+
+        **Required scopes:** `tcp-addrs:read`
       tags:
         - ReservedAddrs
       operationId: ReservedAddrsGet
+      x-required-scopes:
+        - "tcp-addrs:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -5829,9 +6388,15 @@ paths:
       summary: Update
       description: >
         Update the attributes of a reserved address.
+
+
+        **Required scopes:** `tcp-addrs:read`, `tcp-addrs:write`
       tags:
         - ReservedAddrs
       operationId: ReservedAddrsUpdate
+      x-required-scopes:
+        - "tcp-addrs:read"
+        - "tcp-addrs:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -5861,9 +6426,14 @@ paths:
       summary: Create
       description: >
         Create a new reserved domain.
+
+
+        **Required scopes:** `domains:write`
       tags:
         - ReservedDomains
       operationId: ReservedDomainsCreate
+      x-required-scopes:
+        - "domains:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
       requestBody:
@@ -5887,9 +6457,14 @@ paths:
       summary: List
       description: >
         List all reserved domains on this account.
+
+
+        **Required scopes:** `domains:read`
       tags:
         - ReservedDomains
       operationId: ReservedDomainsList
+      x-required-scopes:
+        - "domains:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: before_id
@@ -5932,9 +6507,15 @@ paths:
       summary: Delete
       description: >
         Delete a reserved domain.
+
+
+        **Required scopes:** `domains:read`, `domains:write`
       tags:
         - ReservedDomains
       operationId: ReservedDomainsDelete
+      x-required-scopes:
+        - "domains:read"
+        - "domains:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -5956,9 +6537,14 @@ paths:
       summary: Get
       description: >
         Get the details of a reserved domain.
+
+
+        **Required scopes:** `domains:read`
       tags:
         - ReservedDomains
       operationId: ReservedDomainsGet
+      x-required-scopes:
+        - "domains:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -5984,9 +6570,15 @@ paths:
       summary: Update
       description: >
         Update the attributes of a reserved domain.
+
+
+        **Required scopes:** `domains:read`, `domains:write`
       tags:
         - ReservedDomains
       operationId: ReservedDomainsUpdate
+      x-required-scopes:
+        - "domains:read"
+        - "domains:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -6016,9 +6608,15 @@ paths:
       summary: DeleteCertificate
       description: >
         Detach the certificate attached to a reserved domain.
+
+
+        **Required scopes:** `domains:read`, `domains:write`
       tags:
         - ReservedDomains
       operationId: ReservedDomainsDeleteCertificate
+      x-required-scopes:
+        - "domains:read"
+        - "domains:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -6041,9 +6639,15 @@ paths:
       summary: DeleteCertificateManagementPolicy
       description: >
         Detach the certificate management policy attached to a reserved domain.
+
+
+        **Required scopes:** `domains:read`, `domains:write`
       tags:
         - ReservedDomains
       operationId: ReservedDomainsDeleteCertificateManagementPolicy
+      x-required-scopes:
+        - "domains:read"
+        - "domains:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -6066,9 +6670,14 @@ paths:
       summary: Create
       description: >
         Create a new Secret
+
+
+        **Required scopes:** `vaults:write`
       tags:
         - Secrets
       operationId: SecretsCreate
+      x-required-scopes:
+        - "vaults:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
       requestBody:
@@ -6092,9 +6701,14 @@ paths:
       summary: List
       description: >
         List all Secrets owned by account
+
+
+        **Required scopes:** `vaults:read`
       tags:
         - Secrets
       operationId: SecretsList
+      x-required-scopes:
+        - "vaults:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: before_id
@@ -6137,9 +6751,14 @@ paths:
       summary: Update
       description: >
         Update an existing Secret by ID
+
+
+        **Required scopes:** `vaults:write`
       tags:
         - Secrets
       operationId: SecretsUpdate
+      x-required-scopes:
+        - "vaults:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -6170,9 +6789,14 @@ paths:
       summary: Delete
       description: >
         Delete a Secret
+
+
+        **Required scopes:** `vaults:write`
       tags:
         - Secrets
       operationId: SecretsDelete
+      x-required-scopes:
+        - "vaults:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -6223,9 +6847,14 @@ paths:
       summary: Create
       description: >
         Create a new service user
+
+
+        **Required scopes:** `service-users:write`
       tags:
         - ServiceUsers
       operationId: ServiceUsersCreate
+      x-required-scopes:
+        - "service-users:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
       requestBody:
@@ -6249,9 +6878,14 @@ paths:
       summary: List
       description: >
         List all service users in this account.
+
+
+        **Required scopes:** `service-users:read`
       tags:
         - ServiceUsers
       operationId: ServiceUsersList
+      x-required-scopes:
+        - "service-users:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: before_id
@@ -6346,9 +6980,14 @@ paths:
       summary: Update
       description: >
         Update attributes of a service user by ID.
+
+
+        **Required scopes:** `service-users:write`
       tags:
         - ServiceUsers
       operationId: ServiceUsersUpdate
+      x-required-scopes:
+        - "service-users:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -6378,9 +7017,14 @@ paths:
       summary: Create
       description: >
         Create a new SSH Certificate Authority
+
+
+        **Required scopes:** `ssh-certificate-authorities:write`
       tags:
         - SSHCertificateAuthorities
       operationId: SshCertificateAuthoritiesCreate
+      x-required-scopes:
+        - "ssh-certificate-authorities:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
       requestBody:
@@ -6404,9 +7048,14 @@ paths:
       summary: List
       description: >
         List all SSH Certificate Authorities on this account
+
+
+        **Required scopes:** `ssh-certificate-authorities:read`
       tags:
         - SSHCertificateAuthorities
       operationId: SshCertificateAuthoritiesList
+      x-required-scopes:
+        - "ssh-certificate-authorities:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: before_id
@@ -6449,9 +7098,15 @@ paths:
       summary: Delete
       description: >
         Delete an SSH Certificate Authority
+
+
+        **Required scopes:** `ssh-certificate-authorities:read`, `ssh-certificate-authorities:write`
       tags:
         - SSHCertificateAuthorities
       operationId: SshCertificateAuthoritiesDelete
+      x-required-scopes:
+        - "ssh-certificate-authorities:read"
+        - "ssh-certificate-authorities:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -6473,9 +7128,14 @@ paths:
       summary: Get
       description: >
         Get detailed information about an SSH Certificate Authority
+
+
+        **Required scopes:** `ssh-certificate-authorities:read`
       tags:
         - SSHCertificateAuthorities
       operationId: SshCertificateAuthoritiesGet
+      x-required-scopes:
+        - "ssh-certificate-authorities:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -6501,9 +7161,15 @@ paths:
       summary: Update
       description: >
         Update an SSH Certificate Authority
+
+
+        **Required scopes:** `ssh-certificate-authorities:read`, `ssh-certificate-authorities:write`
       tags:
         - SSHCertificateAuthorities
       operationId: SshCertificateAuthoritiesUpdate
+      x-required-scopes:
+        - "ssh-certificate-authorities:read"
+        - "ssh-certificate-authorities:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -6533,9 +7199,14 @@ paths:
       summary: Create
       description: >
         Create a new ssh_credential from an uploaded public SSH key. This ssh credential can be used to start new tunnels via ngrok's SSH gateway.
+
+
+        **Required scopes:** `ssh-credentials:write`
       tags:
         - SSHCredentials
       operationId: SshCredentialsCreate
+      x-required-scopes:
+        - "ssh-credentials:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
       requestBody:
@@ -6559,9 +7230,14 @@ paths:
       summary: List
       description: >
         List all ssh credentials on this account
+
+
+        **Required scopes:** `ssh-credentials:read`
       tags:
         - SSHCredentials
       operationId: SshCredentialsList
+      x-required-scopes:
+        - "ssh-credentials:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: before_id
@@ -6604,9 +7280,14 @@ paths:
       summary: Delete
       description: >
         Delete an ssh_credential by ID
+
+
+        **Required scopes:** `ssh-credentials:write`
       tags:
         - SSHCredentials
       operationId: SshCredentialsDelete
+      x-required-scopes:
+        - "ssh-credentials:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -6656,9 +7337,14 @@ paths:
       summary: Update
       description: >
         Update attributes of an ssh_credential by ID
+
+
+        **Required scopes:** `ssh-credentials:write`
       tags:
         - SSHCredentials
       operationId: SshCredentialsUpdate
+      x-required-scopes:
+        - "ssh-credentials:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -6688,9 +7374,14 @@ paths:
       summary: Create
       description: >
         Create a new SSH Host Certificate
+
+
+        **Required scopes:** `ssh-host-certificates:write`
       tags:
         - SSHHostCertificates
       operationId: SshHostCertificatesCreate
+      x-required-scopes:
+        - "ssh-host-certificates:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
       requestBody:
@@ -6714,9 +7405,14 @@ paths:
       summary: List
       description: >
         List all SSH Host Certificates issued on this account
+
+
+        **Required scopes:** `ssh-host-certificates:read`
       tags:
         - SSHHostCertificates
       operationId: SshHostCertificatesList
+      x-required-scopes:
+        - "ssh-host-certificates:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: before_id
@@ -6746,9 +7442,15 @@ paths:
       summary: Delete
       description: >
         Delete an SSH Host Certificate
+
+
+        **Required scopes:** `ssh-host-certificates:read`, `ssh-host-certificates:write`
       tags:
         - SSHHostCertificates
       operationId: SshHostCertificatesDelete
+      x-required-scopes:
+        - "ssh-host-certificates:read"
+        - "ssh-host-certificates:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -6770,9 +7472,14 @@ paths:
       summary: Get
       description: >
         Get detailed information about an SSH Host Certificate
+
+
+        **Required scopes:** `ssh-host-certificates:read`
       tags:
         - SSHHostCertificates
       operationId: SshHostCertificatesGet
+      x-required-scopes:
+        - "ssh-host-certificates:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -6798,9 +7505,15 @@ paths:
       summary: Update
       description: >
         Update an SSH Host Certificate
+
+
+        **Required scopes:** `ssh-host-certificates:read`, `ssh-host-certificates:write`
       tags:
         - SSHHostCertificates
       operationId: SshHostCertificatesUpdate
+      x-required-scopes:
+        - "ssh-host-certificates:read"
+        - "ssh-host-certificates:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -6830,9 +7543,14 @@ paths:
       summary: Create
       description: >
         Create a new SSH User Certificate
+
+
+        **Required scopes:** `ssh-user-certificates:write`
       tags:
         - SSHUserCertificates
       operationId: SshUserCertificatesCreate
+      x-required-scopes:
+        - "ssh-user-certificates:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
       requestBody:
@@ -6856,9 +7574,14 @@ paths:
       summary: List
       description: >
         List all SSH User Certificates issued on this account
+
+
+        **Required scopes:** `ssh-user-certificates:read`
       tags:
         - SSHUserCertificates
       operationId: SshUserCertificatesList
+      x-required-scopes:
+        - "ssh-user-certificates:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: before_id
@@ -6888,9 +7611,15 @@ paths:
       summary: Delete
       description: >
         Delete an SSH User Certificate
+
+
+        **Required scopes:** `ssh-user-certificates:read`, `ssh-user-certificates:write`
       tags:
         - SSHUserCertificates
       operationId: SshUserCertificatesDelete
+      x-required-scopes:
+        - "ssh-user-certificates:read"
+        - "ssh-user-certificates:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -6912,9 +7641,14 @@ paths:
       summary: Get
       description: >
         Get detailed information about an SSH User Certificate
+
+
+        **Required scopes:** `ssh-user-certificates:read`
       tags:
         - SSHUserCertificates
       operationId: SshUserCertificatesGet
+      x-required-scopes:
+        - "ssh-user-certificates:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -6940,9 +7674,15 @@ paths:
       summary: Update
       description: >
         Update an SSH User Certificate
+
+
+        **Required scopes:** `ssh-user-certificates:read`, `ssh-user-certificates:write`
       tags:
         - SSHUserCertificates
       operationId: SshUserCertificatesUpdate
+      x-required-scopes:
+        - "ssh-user-certificates:read"
+        - "ssh-user-certificates:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -6998,9 +7738,14 @@ paths:
       summary: List
       description: >
         List all TLS certificates on this account
+
+
+        **Required scopes:** `tls-certificates:read`
       tags:
         - TLSCertificates
       operationId: TlsCertificatesList
+      x-required-scopes:
+        - "tls-certificates:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: before_id
@@ -7095,9 +7840,14 @@ paths:
       summary: Update
       description: >
         Update attributes of a TLS Certificate by ID
+
+
+        **Required scopes:** `tls-certificates:write`
       tags:
         - TLSCertificates
       operationId: TlsCertificatesUpdate
+      x-required-scopes:
+        - "tls-certificates:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -7188,9 +7938,14 @@ paths:
       summary: Create
       description: >
         Create a new Vault
+
+
+        **Required scopes:** `vaults:write`
       tags:
         - Vaults
       operationId: VaultsCreate
+      x-required-scopes:
+        - "vaults:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
       requestBody:
@@ -7214,9 +7969,14 @@ paths:
       summary: List
       description: >
         List all Vaults owned by account
+
+
+        **Required scopes:** `vaults:read`
       tags:
         - Vaults
       operationId: VaultsList
+      x-required-scopes:
+        - "vaults:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: before_id
@@ -7259,9 +8019,14 @@ paths:
       summary: Update
       description: >
         Update an existing Vault by ID
+
+
+        **Required scopes:** `vaults:write`
       tags:
         - Vaults
       operationId: VaultsUpdate
+      x-required-scopes:
+        - "vaults:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -7292,9 +8057,14 @@ paths:
       summary: Delete
       description: >
         Delete a Vault
+
+
+        **Required scopes:** `vaults:write`
       tags:
         - Vaults
       operationId: VaultsDelete
+      x-required-scopes:
+        - "vaults:write"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -7345,9 +8115,14 @@ paths:
       summary: GetSecretsByVault
       description: >
         Get Secrets by Vault ID
+
+
+        **Required scopes:** `vaults:read`
       tags:
         - Vaults
       operationId: VaultsGetSecretsByVault
+      x-required-scopes:
+        - "vaults:read"
       parameters:
         - $ref: "#/components/parameters/ngrokVersion"
         - name: id
@@ -8738,7 +9513,7 @@ components:
           type: string
         acl:
           description: >
-            optional list of ACL rules. If unspecified, the credential will have no restrictions. The only allowed ACL rule at this time is the `bind` rule. The `bind` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule `bind:example.ngrok.io`. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of `bind:*.example.com` which will allow `x.example.com`, `y.example.com`, `*.example.com`, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of `bind:*=example` which will allow `x=example`, `y=example`, etc. A rule of `'*'` is equivalent to no acl at all and will explicitly permit all actions.
+            optional list of ACL rules. If unspecified, the credential will have no restrictions. ACL rules include the `bind` rule and the `traffic_policy:deny` rule. The `bind` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule `bind:example.ngrok.io`. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of `bind:*.example.com` which will allow `x.example.com`, `y.example.com`, `*.example.com`, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of `bind:*=example` which will allow `x=example`, `y=example`, etc. The `traffic_policy:deny` rule stops the token from setting a Traffic Policy on its agent endpoints. Without it, an agent can use a Traffic Policy to forward traffic to any other endpoint in the account. This is true even when `bind` rules restrict the endpoints it can create. A rule of `'*'` permits all binds. It does not override `traffic_policy:deny`.
           type: array
           items:
             type: string
@@ -8762,7 +9537,7 @@ components:
           type: string
         acl:
           description: >
-            optional list of ACL rules. If unspecified, the credential will have no restrictions. The only allowed ACL rule at this time is the `bind` rule. The `bind` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule `bind:example.ngrok.io`. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of `bind:*.example.com` which will allow `x.example.com`, `y.example.com`, `*.example.com`, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of `bind:*=example` which will allow `x=example`, `y=example`, etc. A rule of `'*'` is equivalent to no acl at all and will explicitly permit all actions.
+            optional list of ACL rules. If unspecified, the credential will have no restrictions. ACL rules include the `bind` rule and the `traffic_policy:deny` rule. The `bind` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule `bind:example.ngrok.io`. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of `bind:*.example.com` which will allow `x.example.com`, `y.example.com`, `*.example.com`, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of `bind:*=example` which will allow `x=example`, `y=example`, etc. The `traffic_policy:deny` rule stops the token from setting a Traffic Policy on its agent endpoints. Without it, an agent can use a Traffic Policy to forward traffic to any other endpoint in the account. This is true even when `bind` rules restrict the endpoints it can create. A rule of `'*'` permits all binds. It does not override `traffic_policy:deny`.
           type: array
           items:
             type: string
@@ -8795,7 +9570,7 @@ components:
           type: string
         acl:
           description: >
-            optional list of ACL rules. If unspecified, the credential will have no restrictions. The only allowed ACL rule at this time is the `bind` rule. The `bind` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule `bind:example.ngrok.io`. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of `bind:*.example.com` which will allow `x.example.com`, `y.example.com`, `*.example.com`, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of `bind:*=example` which will allow `x=example`, `y=example`, etc. A rule of `'*'` is equivalent to no acl at all and will explicitly permit all actions.
+            optional list of ACL rules. If unspecified, the credential will have no restrictions. ACL rules include the `bind` rule and the `traffic_policy:deny` rule. The `bind` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule `bind:example.ngrok.io`. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of `bind:*.example.com` which will allow `x.example.com`, `y.example.com`, `*.example.com`, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of `bind:*=example` which will allow `x=example`, `y=example`, etc. The `traffic_policy:deny` rule stops the token from setting a Traffic Policy on its agent endpoints. Without it, an agent can use a Traffic Policy to forward traffic to any other endpoint in the account. This is true even when `bind` rules restrict the endpoints it can create. A rule of `'*'` permits all binds. It does not override `traffic_policy:deny`.
           type: array
           items:
             type: string
@@ -11754,7 +12529,7 @@ components:
           type: string
         acl:
           description: >
-            optional list of ACL rules. If unspecified, the credential will have no restrictions. The only allowed ACL rule at this time is the `bind` rule. The `bind` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule `bind:example.ngrok.io`. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of `bind:*.example.com` which will allow `x.example.com`, `y.example.com`, `*.example.com`, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of `bind:*=example` which will allow `x=example`, `y=example`, etc. A rule of `'*'` is equivalent to no acl at all and will explicitly permit all actions.
+            optional list of ACL rules. If unspecified, the credential will have no restrictions. ACL rules include the `bind` rule and the `traffic_policy:deny` rule. The `bind` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule `bind:example.ngrok.io`. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of `bind:*.example.com` which will allow `x.example.com`, `y.example.com`, `*.example.com`, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of `bind:*=example` which will allow `x=example`, `y=example`, etc. The `traffic_policy:deny` rule stops the token from setting a Traffic Policy on its agent endpoints. Without it, an agent can use a Traffic Policy to forward traffic to any other endpoint in the account. This is true even when `bind` rules restrict the endpoints it can create. A rule of `'*'` permits all binds. It does not override `traffic_policy:deny`.
           type: array
           items:
             type: string
@@ -11782,7 +12557,7 @@ components:
           type: string
         acl:
           description: >
-            optional list of ACL rules. If unspecified, the credential will have no restrictions. The only allowed ACL rule at this time is the `bind` rule. The `bind` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule `bind:example.ngrok.io`. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of `bind:*.example.com` which will allow `x.example.com`, `y.example.com`, `*.example.com`, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of `bind:*=example` which will allow `x=example`, `y=example`, etc. A rule of `'*'` is equivalent to no acl at all and will explicitly permit all actions.
+            optional list of ACL rules. If unspecified, the credential will have no restrictions. ACL rules include the `bind` rule and the `traffic_policy:deny` rule. The `bind` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule `bind:example.ngrok.io`. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of `bind:*.example.com` which will allow `x.example.com`, `y.example.com`, `*.example.com`, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of `bind:*=example` which will allow `x=example`, `y=example`, etc. The `traffic_policy:deny` rule stops the token from setting a Traffic Policy on its agent endpoints. Without it, an agent can use a Traffic Policy to forward traffic to any other endpoint in the account. This is true even when `bind` rules restrict the endpoints it can create. A rule of `'*'` permits all binds. It does not override `traffic_policy:deny`.
           type: array
           items:
             type: string
@@ -11815,7 +12590,7 @@ components:
           type: string
         acl:
           description: >
-            optional list of ACL rules. If unspecified, the credential will have no restrictions. The only allowed ACL rule at this time is the `bind` rule. The `bind` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule `bind:example.ngrok.io`. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of `bind:*.example.com` which will allow `x.example.com`, `y.example.com`, `*.example.com`, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of `bind:*=example` which will allow `x=example`, `y=example`, etc. A rule of `'*'` is equivalent to no acl at all and will explicitly permit all actions.
+            optional list of ACL rules. If unspecified, the credential will have no restrictions. ACL rules include the `bind` rule and the `traffic_policy:deny` rule. The `bind` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule `bind:example.ngrok.io`. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of `bind:*.example.com` which will allow `x.example.com`, `y.example.com`, `*.example.com`, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of `bind:*=example` which will allow `x=example`, `y=example`, etc. The `traffic_policy:deny` rule stops the token from setting a Traffic Policy on its agent endpoints. Without it, an agent can use a Traffic Policy to forward traffic to any other endpoint in the account. This is true even when `bind` rules restrict the endpoints it can create. A rule of `'*'` permits all binds. It does not override `traffic_policy:deny`.
           type: array
           items:
             type: string
