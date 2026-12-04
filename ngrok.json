@@ -728,7 +728,7 @@
       "Credential": {
         "properties": {
           "acl": {
-            "description": "optional list of ACL rules. If unspecified, the credential will have no restrictions. The only allowed ACL rule at this time is the `bind` rule. The `bind` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule `bind:example.ngrok.io`. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of `bind:*.example.com` which will allow `x.example.com`, `y.example.com`, `*.example.com`, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of `bind:*=example` which will allow `x=example`, `y=example`, etc. A rule of `'*'` is equivalent to no acl at all and will explicitly permit all actions.\n",
+            "description": "optional list of ACL rules. If unspecified, the credential will have no restrictions. ACL rules include the `bind` rule and the `traffic_policy:deny` rule. The `bind` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule `bind:example.ngrok.io`. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of `bind:*.example.com` which will allow `x.example.com`, `y.example.com`, `*.example.com`, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of `bind:*=example` which will allow `x=example`, `y=example`, etc. The `traffic_policy:deny` rule stops the token from setting a Traffic Policy on its agent endpoints. Without it, an agent can use a Traffic Policy to forward traffic to any other endpoint in the account. This is true even when `bind` rules restrict the endpoints it can create. A rule of `'*'` permits all binds. It does not override `traffic_policy:deny`.\n",
             "items": {
               "type": "string"
             },
@@ -768,7 +768,7 @@
       "CredentialCreate": {
         "properties": {
           "acl": {
-            "description": "optional list of ACL rules. If unspecified, the credential will have no restrictions. The only allowed ACL rule at this time is the `bind` rule. The `bind` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule `bind:example.ngrok.io`. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of `bind:*.example.com` which will allow `x.example.com`, `y.example.com`, `*.example.com`, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of `bind:*=example` which will allow `x=example`, `y=example`, etc. A rule of `'*'` is equivalent to no acl at all and will explicitly permit all actions.\n",
+            "description": "optional list of ACL rules. If unspecified, the credential will have no restrictions. ACL rules include the `bind` rule and the `traffic_policy:deny` rule. The `bind` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule `bind:example.ngrok.io`. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of `bind:*.example.com` which will allow `x.example.com`, `y.example.com`, `*.example.com`, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of `bind:*=example` which will allow `x=example`, `y=example`, etc. The `traffic_policy:deny` rule stops the token from setting a Traffic Policy on its agent endpoints. Without it, an agent can use a Traffic Policy to forward traffic to any other endpoint in the account. This is true even when `bind` rules restrict the endpoints it can create. A rule of `'*'` permits all binds. It does not override `traffic_policy:deny`.\n",
             "items": {
               "type": "string"
             },
@@ -812,7 +812,7 @@
       "CredentialUpdate": {
         "properties": {
           "acl": {
-            "description": "optional list of ACL rules. If unspecified, the credential will have no restrictions. The only allowed ACL rule at this time is the `bind` rule. The `bind` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule `bind:example.ngrok.io`. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of `bind:*.example.com` which will allow `x.example.com`, `y.example.com`, `*.example.com`, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of `bind:*=example` which will allow `x=example`, `y=example`, etc. A rule of `'*'` is equivalent to no acl at all and will explicitly permit all actions.\n",
+            "description": "optional list of ACL rules. If unspecified, the credential will have no restrictions. ACL rules include the `bind` rule and the `traffic_policy:deny` rule. The `bind` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule `bind:example.ngrok.io`. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of `bind:*.example.com` which will allow `x.example.com`, `y.example.com`, `*.example.com`, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of `bind:*=example` which will allow `x=example`, `y=example`, etc. The `traffic_policy:deny` rule stops the token from setting a Traffic Policy on its agent endpoints. Without it, an agent can use a Traffic Policy to forward traffic to any other endpoint in the account. This is true even when `bind` rules restrict the endpoints it can create. A rule of `'*'` permits all binds. It does not override `traffic_policy:deny`.\n",
             "items": {
               "type": "string"
             },
@@ -4097,7 +4097,7 @@
       "SSHCredential": {
         "properties": {
           "acl": {
-            "description": "optional list of ACL rules. If unspecified, the credential will have no restrictions. The only allowed ACL rule at this time is the `bind` rule. The `bind` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule `bind:example.ngrok.io`. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of `bind:*.example.com` which will allow `x.example.com`, `y.example.com`, `*.example.com`, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of `bind:*=example` which will allow `x=example`, `y=example`, etc. A rule of `'*'` is equivalent to no acl at all and will explicitly permit all actions.\n",
+            "description": "optional list of ACL rules. If unspecified, the credential will have no restrictions. ACL rules include the `bind` rule and the `traffic_policy:deny` rule. The `bind` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule `bind:example.ngrok.io`. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of `bind:*.example.com` which will allow `x.example.com`, `y.example.com`, `*.example.com`, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of `bind:*=example` which will allow `x=example`, `y=example`, etc. The `traffic_policy:deny` rule stops the token from setting a Traffic Policy on its agent endpoints. Without it, an agent can use a Traffic Policy to forward traffic to any other endpoint in the account. This is true even when `bind` rules restrict the endpoints it can create. A rule of `'*'` permits all binds. It does not override `traffic_policy:deny`.\n",
             "items": {
               "type": "string"
             },
@@ -4137,7 +4137,7 @@
       "SSHCredentialCreate": {
         "properties": {
           "acl": {
-            "description": "optional list of ACL rules. If unspecified, the credential will have no restrictions. The only allowed ACL rule at this time is the `bind` rule. The `bind` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule `bind:example.ngrok.io`. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of `bind:*.example.com` which will allow `x.example.com`, `y.example.com`, `*.example.com`, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of `bind:*=example` which will allow `x=example`, `y=example`, etc. A rule of `'*'` is equivalent to no acl at all and will explicitly permit all actions.\n",
+            "description": "optional list of ACL rules. If unspecified, the credential will have no restrictions. ACL rules include the `bind` rule and the `traffic_policy:deny` rule. The `bind` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule `bind:example.ngrok.io`. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of `bind:*.example.com` which will allow `x.example.com`, `y.example.com`, `*.example.com`, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of `bind:*=example` which will allow `x=example`, `y=example`, etc. The `traffic_policy:deny` rule stops the token from setting a Traffic Policy on its agent endpoints. Without it, an agent can use a Traffic Policy to forward traffic to any other endpoint in the account. This is true even when `bind` rules restrict the endpoints it can create. A rule of `'*'` permits all binds. It does not override `traffic_policy:deny`.\n",
             "items": {
               "type": "string"
             },
@@ -4188,7 +4188,7 @@
       "SSHCredentialUpdate": {
         "properties": {
           "acl": {
-            "description": "optional list of ACL rules. If unspecified, the credential will have no restrictions. The only allowed ACL rule at this time is the `bind` rule. The `bind` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule `bind:example.ngrok.io`. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of `bind:*.example.com` which will allow `x.example.com`, `y.example.com`, `*.example.com`, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of `bind:*=example` which will allow `x=example`, `y=example`, etc. A rule of `'*'` is equivalent to no acl at all and will explicitly permit all actions.\n",
+            "description": "optional list of ACL rules. If unspecified, the credential will have no restrictions. ACL rules include the `bind` rule and the `traffic_policy:deny` rule. The `bind` rule allows the caller to restrict what domains, addresses, and labels the token is allowed to bind. For example, to allow the token to open a tunnel on example.ngrok.io your ACL would include the rule `bind:example.ngrok.io`. Bind rules for domains may specify a leading wildcard to match multiple domains with a common suffix. For example, you may specify a rule of `bind:*.example.com` which will allow `x.example.com`, `y.example.com`, `*.example.com`, etc. Bind rules for labels may specify a wildcard key and/or value to match multiple labels. For example, you may specify a rule of `bind:*=example` which will allow `x=example`, `y=example`, etc. The `traffic_policy:deny` rule stops the token from setting a Traffic Policy on its agent endpoints. Without it, an agent can use a Traffic Policy to forward traffic to any other endpoint in the account. This is true even when `bind` rules restrict the endpoints it can create. A rule of `'*'` permits all binds. It does not override `traffic_policy:deny`.\n",
             "items": {
               "type": "string"
             },
@@ -5838,7 +5838,7 @@
     },
     "/access_tokens": {
       "get": {
-        "description": "List all access tokens for this account\n",
+        "description": "List all access tokens for this account\n\n**Required scopes:** `credentials:read`\n",
         "operationId": "PersonalAccessTokensList",
         "parameters": [
           {
@@ -5893,10 +5893,13 @@
         "summary": "List",
         "tags": [
           "PersonalAccessTokens"
+        ],
+        "x-required-scopes": [
+          "credentials:read"
         ]
       },
       "post": {
-        "description": "Create a new access token. The token value is returned only in this response and can't be retrieved later. If you lose it, create a new token.\n",
+        "description": "Create a new access token. The token value is returned only in this response and can't be retrieved later. If you lose it, create a new token.\n\n**Required scopes:** `credentials:write`\n",
         "operationId": "PersonalAccessTokensCreate",
         "parameters": [
           {
@@ -5933,12 +5936,15 @@
         "summary": "Create",
         "tags": [
           "PersonalAccessTokens"
+        ],
+        "x-required-scopes": [
+          "credentials:write"
         ]
       }
     },
     "/access_tokens/{id}": {
       "delete": {
-        "description": "Delete an access token by ID. The token stops working within about two minutes and disappears from Get/List, but is not permanently removed -- it may be restored by an ngrok operator as part of a support request.\n",
+        "description": "Delete an access token by ID. The token stops working within about two minutes and disappears from Get/List, but is not permanently removed -- it may be restored by an ngrok operator as part of a support request.\n\n**Required scopes:** `credentials:write`\n",
         "operationId": "PersonalAccessTokensDelete",
         "parameters": [
           {
@@ -5968,10 +5974,13 @@
         "summary": "Delete",
         "tags": [
           "PersonalAccessTokens"
+        ],
+        "x-required-scopes": [
+          "credentials:write"
         ]
       },
       "get": {
-        "description": "Get an access token by ID.\n",
+        "description": "Get an access token by ID.\n\n**Required scopes:** `credentials:read`\n",
         "operationId": "PersonalAccessTokensGet",
         "parameters": [
           {
@@ -6008,10 +6017,13 @@
         "summary": "Get",
         "tags": [
           "PersonalAccessTokens"
+        ],
+        "x-required-scopes": [
+          "credentials:read"
         ]
       },
       "patch": {
-        "description": "Update the description or scopes of an access token by ID.\n",
+        "description": "Update the description or scopes of an access token by ID.\n\n**Required scopes:** `credentials:read`, `credentials:write`\n",
         "operationId": "PersonalAccessTokensUpdate",
         "parameters": [
           {
@@ -6057,12 +6069,16 @@
         "summary": "Update",
         "tags": [
           "PersonalAccessTokens"
+        ],
+        "x-required-scopes": [
+          "credentials:read",
+          "credentials:write"
         ]
       }
     },
     "/access_tokens/{id}/revoke": {
       "post": {
-        "description": "Revoke an access token by ID. The token stops working within about two minutes. Unlike Delete, a revoked token remains visible in Get/List responses.\n",
+        "description": "Revoke an access token by ID. The token stops working within about two minutes. Unlike Delete, a revoked token remains visible in Get/List responses.\n\n**Required scopes:** `credentials:write`\n",
         "operationId": "PersonalAccessTokensRevoke",
         "parameters": [
           {
@@ -6101,6 +6117,9 @@
         "summary": "Revoke",
         "tags": [
           "PersonalAccessTokens"
+        ],
+        "x-required-scopes": [
+          "credentials:write"
         ]
       }
     },
@@ -6164,7 +6183,7 @@
         ]
       },
       "post": {
-        "description": "Create a new Agent Ingress. The ngrok agent can be configured to connect to ngrok via the new set of addresses on the returned Agent Ingress.\n",
+        "description": "Create a new Agent Ingress. The ngrok agent can be configured to connect to ngrok via the new set of addresses on the returned Agent Ingress.\n\n**Required scopes:** `agent-ingresses:write`\n",
         "operationId": "AgentIngressesCreate",
         "parameters": [
           {
@@ -6201,12 +6220,15 @@
         "summary": "Create",
         "tags": [
           "AgentIngresses"
+        ],
+        "x-required-scopes": [
+          "agent-ingresses:write"
         ]
       }
     },
     "/agent_ingresses/{id}": {
       "delete": {
-        "description": "Delete an Agent Ingress by ID\n",
+        "description": "Delete an Agent Ingress by ID\n\n**Required scopes:** `agent-ingresses:write`\n",
         "operationId": "AgentIngressesDelete",
         "parameters": [
           {
@@ -6236,6 +6258,9 @@
         "summary": "Delete",
         "tags": [
           "AgentIngresses"
+        ],
+        "x-required-scopes": [
+          "agent-ingresses:write"
         ]
       },
       "get": {
@@ -6279,7 +6304,7 @@
         ]
       },
       "patch": {
-        "description": "Update attributes of an Agent Ingress by ID.\n",
+        "description": "Update attributes of an Agent Ingress by ID.\n\n**Required scopes:** `agent-ingresses:write`\n",
         "operationId": "AgentIngressesUpdate",
         "parameters": [
           {
@@ -6324,12 +6349,15 @@
         "summary": "Update",
         "tags": [
           "AgentIngresses"
+        ],
+        "x-required-scopes": [
+          "agent-ingresses:write"
         ]
       }
     },
     "/api_keys": {
       "get": {
-        "description": "List all API keys owned by this account\n",
+        "description": "List all API keys owned by this account\n\n**Required scopes:** `api-keys:read`\n",
         "operationId": "ApiKeysList",
         "parameters": [
           {
@@ -6384,6 +6412,9 @@
         "summary": "List",
         "tags": [
           "APIKeys"
+        ],
+        "x-required-scopes": [
+          "api-keys:read"
         ]
       },
       "post": {
@@ -6429,7 +6460,7 @@
     },
     "/api_keys/{id}": {
       "delete": {
-        "description": "Delete an API key by ID\n",
+        "description": "Delete an API key by ID\n\n**Required scopes:** `api-keys:write`\n",
         "operationId": "ApiKeysDelete",
         "parameters": [
           {
@@ -6459,6 +6490,9 @@
         "summary": "Delete",
         "tags": [
           "APIKeys"
+        ],
+        "x-required-scopes": [
+          "api-keys:write"
         ]
       },
       "get": {
@@ -6502,7 +6536,7 @@
         ]
       },
       "patch": {
-        "description": "Update attributes of an API key by ID.\n",
+        "description": "Update attributes of an API key by ID.\n\n**Required scopes:** `api-keys:write`\n",
         "operationId": "ApiKeysUpdate",
         "parameters": [
           {
@@ -6547,6 +6581,9 @@
         "summary": "Update",
         "tags": [
           "APIKeys"
+        ],
+        "x-required-scopes": [
+          "api-keys:write"
         ]
       }
     },
@@ -6601,7 +6638,7 @@
     },
     "/app/sessions/{id}": {
       "delete": {
-        "description": "Delete an application session by ID.\n",
+        "description": "Delete an application session by ID.\n\n**Required scopes:** `app-sessions:read`, `app-sessions:write`\n",
         "operationId": "ApplicationSessionsDelete",
         "parameters": [
           {
@@ -6631,10 +6668,14 @@
         "summary": "Delete",
         "tags": [
           "ApplicationSessions"
+        ],
+        "x-required-scopes": [
+          "app-sessions:read",
+          "app-sessions:write"
         ]
       },
       "get": {
-        "description": "Get an application session by ID.\n",
+        "description": "Get an application session by ID.\n\n**Required scopes:** `app-sessions:read`\n",
         "operationId": "ApplicationSessionsGet",
         "parameters": [
           {
@@ -6671,12 +6712,15 @@
         "summary": "Get",
         "tags": [
           "ApplicationSessions"
+        ],
+        "x-required-scopes": [
+          "app-sessions:read"
         ]
       }
     },
     "/app/users": {
       "get": {
-        "description": "List all application users for this account.\n",
+        "description": "List all application users for this account.\n\n**Required scopes:** `app-users:read`\n",
         "operationId": "ApplicationUsersList",
         "parameters": [
           {
@@ -6720,12 +6764,15 @@
         "summary": "List",
         "tags": [
           "ApplicationUsers"
+        ],
+        "x-required-scopes": [
+          "app-users:read"
         ]
       }
     },
     "/app/users/{id}": {
       "delete": {
-        "description": "Delete an application user by ID.\n",
+        "description": "Delete an application user by ID.\n\n**Required scopes:** `app-users:read`, `app-users:write`\n",
         "operationId": "ApplicationUsersDelete",
         "parameters": [
           {
@@ -6755,10 +6802,14 @@
         "summary": "Delete",
         "tags": [
           "ApplicationUsers"
+        ],
+        "x-required-scopes": [
+          "app-users:read",
+          "app-users:write"
         ]
       },
       "get": {
-        "description": "Get an application user by ID.\n",
+        "description": "Get an application user by ID.\n\n**Required scopes:** `app-users:read`\n",
         "operationId": "ApplicationUsersGet",
         "parameters": [
           {
@@ -6795,6 +6846,9 @@
         "summary": "Get",
         "tags": [
           "ApplicationUsers"
+        ],
+        "x-required-scopes": [
+          "app-users:read"
         ]
       }
     },
@@ -6847,7 +6901,7 @@
         ]
       },
       "post": {
-        "description": "Create a new Failover backend\n",
+        "description": "Create a new Failover backend\n\n**Required scopes:** `endpoints:write`\n",
         "operationId": "FailoverBackendsCreate",
         "parameters": [
           {
@@ -6884,12 +6938,15 @@
         "summary": "Create",
         "tags": [
           "FailoverBackends"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       }
     },
     "/backends/failover/{id}": {
       "delete": {
-        "description": "Delete a Failover backend by ID.\n",
+        "description": "Delete a Failover backend by ID.\n\n**Required scopes:** `endpoints:write`\n",
         "operationId": "FailoverBackendsDelete",
         "parameters": [
           {
@@ -6919,6 +6976,9 @@
         "summary": "Delete",
         "tags": [
           "FailoverBackends"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       },
       "get": {
@@ -6962,7 +7022,7 @@
         ]
       },
       "patch": {
-        "description": "Update Failover backend by ID\n",
+        "description": "Update Failover backend by ID\n\n**Required scopes:** `endpoints:write`\n",
         "operationId": "FailoverBackendsUpdate",
         "parameters": [
           {
@@ -7007,6 +7067,9 @@
         "summary": "Update",
         "tags": [
           "FailoverBackends"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       }
     },
@@ -7058,6 +7121,7 @@
         ]
       },
       "post": {
+        "description": "**Required scopes:** `endpoints:write`\n",
         "operationId": "HttpResponseBackendsCreate",
         "parameters": [
           {
@@ -7094,11 +7158,15 @@
         "summary": "Create",
         "tags": [
           "HTTPResponseBackends"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       }
     },
     "/backends/http_response/{id}": {
       "delete": {
+        "description": "**Required scopes:** `endpoints:write`\n",
         "operationId": "HttpResponseBackendsDelete",
         "parameters": [
           {
@@ -7128,6 +7196,9 @@
         "summary": "Delete",
         "tags": [
           "HTTPResponseBackends"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       },
       "get": {
@@ -7170,6 +7241,7 @@
         ]
       },
       "patch": {
+        "description": "**Required scopes:** `endpoints:write`\n",
         "operationId": "HttpResponseBackendsUpdate",
         "parameters": [
           {
@@ -7214,6 +7286,9 @@
         "summary": "Update",
         "tags": [
           "HTTPResponseBackends"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       }
     },
@@ -7266,7 +7341,7 @@
         ]
       },
       "post": {
-        "description": "Create a new static backend\n",
+        "description": "Create a new static backend\n\n**Required scopes:** `endpoints:write`\n",
         "operationId": "StaticBackendsCreate",
         "parameters": [
           {
@@ -7303,12 +7378,15 @@
         "summary": "Create",
         "tags": [
           "StaticBackends"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       }
     },
     "/backends/static/{id}": {
       "delete": {
-        "description": "Delete a static backend by ID.\n",
+        "description": "Delete a static backend by ID.\n\n**Required scopes:** `endpoints:write`\n",
         "operationId": "StaticBackendsDelete",
         "parameters": [
           {
@@ -7338,6 +7416,9 @@
         "summary": "Delete",
         "tags": [
           "StaticBackends"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       },
       "get": {
@@ -7381,7 +7462,7 @@
         ]
       },
       "patch": {
-        "description": "Update static backend by ID\n",
+        "description": "Update static backend by ID\n\n**Required scopes:** `endpoints:write`\n",
         "operationId": "StaticBackendsUpdate",
         "parameters": [
           {
@@ -7426,12 +7507,15 @@
         "summary": "Update",
         "tags": [
           "StaticBackends"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       }
     },
     "/backends/tunnel_group": {
       "get": {
-        "description": "List all TunnelGroup backends on this account\n",
+        "description": "List all TunnelGroup backends on this account\n\n**Required scopes:** `tunnels:read`\n",
         "operationId": "TunnelGroupBackendsList",
         "parameters": [
           {
@@ -7475,10 +7559,13 @@
         "summary": "List",
         "tags": [
           "TunnelGroupBackends"
+        ],
+        "x-required-scopes": [
+          "tunnels:read"
         ]
       },
       "post": {
-        "description": "Create a new TunnelGroup backend\n",
+        "description": "Create a new TunnelGroup backend\n\n**Required scopes:** `endpoints:write`, `tunnels:read`\n",
         "operationId": "TunnelGroupBackendsCreate",
         "parameters": [
           {
@@ -7515,12 +7602,16 @@
         "summary": "Create",
         "tags": [
           "TunnelGroupBackends"
+        ],
+        "x-required-scopes": [
+          "endpoints:write",
+          "tunnels:read"
         ]
       }
     },
     "/backends/tunnel_group/{id}": {
       "delete": {
-        "description": "Delete a TunnelGroup backend by ID.\n",
+        "description": "Delete a TunnelGroup backend by ID.\n\n**Required scopes:** `endpoints:write`\n",
         "operationId": "TunnelGroupBackendsDelete",
         "parameters": [
           {
@@ -7550,10 +7641,13 @@
         "summary": "Delete",
         "tags": [
           "TunnelGroupBackends"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       },
       "get": {
-        "description": "Get detailed information about a TunnelGroup backend by ID\n",
+        "description": "Get detailed information about a TunnelGroup backend by ID\n\n**Required scopes:** `tunnels:read`\n",
         "operationId": "TunnelGroupBackendsGet",
         "parameters": [
           {
@@ -7590,10 +7684,13 @@
         "summary": "Get",
         "tags": [
           "TunnelGroupBackends"
+        ],
+        "x-required-scopes": [
+          "tunnels:read"
         ]
       },
       "patch": {
-        "description": "Update TunnelGroup backend by ID\n",
+        "description": "Update TunnelGroup backend by ID\n\n**Required scopes:** `endpoints:write`, `tunnels:read`\n",
         "operationId": "TunnelGroupBackendsUpdate",
         "parameters": [
           {
@@ -7638,6 +7735,10 @@
         "summary": "Update",
         "tags": [
           "TunnelGroupBackends"
+        ],
+        "x-required-scopes": [
+          "endpoints:write",
+          "tunnels:read"
         ]
       }
     },
@@ -7690,7 +7791,7 @@
         ]
       },
       "post": {
-        "description": "Create a new Weighted backend\n",
+        "description": "Create a new Weighted backend\n\n**Required scopes:** `endpoints:write`\n",
         "operationId": "WeightedBackendsCreate",
         "parameters": [
           {
@@ -7727,12 +7828,15 @@
         "summary": "Create",
         "tags": [
           "WeightedBackends"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       }
     },
     "/backends/weighted/{id}": {
       "delete": {
-        "description": "Delete a Weighted backend by ID.\n",
+        "description": "Delete a Weighted backend by ID.\n\n**Required scopes:** `endpoints:write`\n",
         "operationId": "WeightedBackendsDelete",
         "parameters": [
           {
@@ -7762,6 +7866,9 @@
         "summary": "Delete",
         "tags": [
           "WeightedBackends"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       },
       "get": {
@@ -7805,7 +7912,7 @@
         ]
       },
       "patch": {
-        "description": "Update Weighted backend by ID\n",
+        "description": "Update Weighted backend by ID\n\n**Required scopes:** `endpoints:write`\n",
         "operationId": "WeightedBackendsUpdate",
         "parameters": [
           {
@@ -7850,12 +7957,15 @@
         "summary": "Update",
         "tags": [
           "WeightedBackends"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       }
     },
     "/bot_users": {
       "get": {
-        "description": "List all bot users in this account.\n",
+        "description": "List all bot users in this account.\n\n**Required scopes:** `service-users:read`\n",
         "operationId": "BotUsersList",
         "parameters": [
           {
@@ -7899,10 +8009,13 @@
         "summary": "List",
         "tags": [
           "BotUsers"
+        ],
+        "x-required-scopes": [
+          "service-users:read"
         ]
       },
       "post": {
-        "description": "Create a new bot user\n",
+        "description": "Create a new bot user\n\n**Required scopes:** `service-users:write`\n",
         "operationId": "BotUsersCreate",
         "parameters": [
           {
@@ -7939,6 +8052,9 @@
         "summary": "Create",
         "tags": [
           "BotUsers"
+        ],
+        "x-required-scopes": [
+          "service-users:write"
         ]
       }
     },
@@ -8017,7 +8133,7 @@
         ]
       },
       "patch": {
-        "description": "Update attributes of a bot user by ID.\n",
+        "description": "Update attributes of a bot user by ID.\n\n**Required scopes:** `service-users:write`\n",
         "operationId": "BotUsersUpdate",
         "parameters": [
           {
@@ -8062,12 +8178,15 @@
         "summary": "Update",
         "tags": [
           "BotUsers"
+        ],
+        "x-required-scopes": [
+          "service-users:write"
         ]
       }
     },
     "/certificate_authorities": {
       "get": {
-        "description": "List all Certificate Authority on this account\n",
+        "description": "List all Certificate Authority on this account\n\n**Required scopes:** `certificate-authorities:read`\n",
         "operationId": "CertificateAuthoritiesList",
         "parameters": [
           {
@@ -8122,10 +8241,13 @@
         "summary": "List",
         "tags": [
           "CertificateAuthorities"
+        ],
+        "x-required-scopes": [
+          "certificate-authorities:read"
         ]
       },
       "post": {
-        "description": "Upload a new Certificate Authority\n",
+        "description": "Upload a new Certificate Authority\n\n**Required scopes:** `certificate-authorities:write`\n",
         "operationId": "CertificateAuthoritiesCreate",
         "parameters": [
           {
@@ -8162,12 +8284,15 @@
         "summary": "Create",
         "tags": [
           "CertificateAuthorities"
+        ],
+        "x-required-scopes": [
+          "certificate-authorities:write"
         ]
       }
     },
     "/certificate_authorities/{id}": {
       "delete": {
-        "description": "Delete a Certificate Authority\n",
+        "description": "Delete a Certificate Authority\n\n**Required scopes:** `certificate-authorities:write`\n",
         "operationId": "CertificateAuthoritiesDelete",
         "parameters": [
           {
@@ -8197,6 +8322,9 @@
         "summary": "Delete",
         "tags": [
           "CertificateAuthorities"
+        ],
+        "x-required-scopes": [
+          "certificate-authorities:write"
         ]
       },
       "get": {
@@ -8240,7 +8368,7 @@
         ]
       },
       "patch": {
-        "description": "Update attributes of a Certificate Authority by ID\n",
+        "description": "Update attributes of a Certificate Authority by ID\n\n**Required scopes:** `certificate-authorities:write`\n",
         "operationId": "CertificateAuthoritiesUpdate",
         "parameters": [
           {
@@ -8285,12 +8413,15 @@
         "summary": "Update",
         "tags": [
           "CertificateAuthorities"
+        ],
+        "x-required-scopes": [
+          "certificate-authorities:write"
         ]
       }
     },
     "/credentials": {
       "get": {
-        "description": "List all tunnel authtoken credentials on this account\n",
+        "description": "List all tunnel authtoken credentials on this account\n\n**Required scopes:** `credentials:read`\n",
         "operationId": "CredentialsList",
         "parameters": [
           {
@@ -8345,6 +8476,9 @@
         "summary": "List",
         "tags": [
           "Credentials"
+        ],
+        "x-required-scopes": [
+          "credentials:read"
         ]
       },
       "post": {
@@ -8390,7 +8524,7 @@
     },
     "/credentials/{id}": {
       "delete": {
-        "description": "Delete a tunnel authtoken credential by ID\n",
+        "description": "Delete a tunnel authtoken credential by ID\n\n**Required scopes:** `credentials:write`\n",
         "operationId": "CredentialsDelete",
         "parameters": [
           {
@@ -8420,6 +8554,9 @@
         "summary": "Delete",
         "tags": [
           "Credentials"
+        ],
+        "x-required-scopes": [
+          "credentials:write"
         ]
       },
       "get": {
@@ -8463,7 +8600,7 @@
         ]
       },
       "patch": {
-        "description": "Update attributes of an tunnel authtoken credential by ID\n",
+        "description": "Update attributes of an tunnel authtoken credential by ID\n\n**Required scopes:** `credentials:write`\n",
         "operationId": "CredentialsUpdate",
         "parameters": [
           {
@@ -8508,6 +8645,9 @@
         "summary": "Update",
         "tags": [
           "Credentials"
+        ],
+        "x-required-scopes": [
+          "credentials:write"
         ]
       }
     },
@@ -8602,7 +8742,7 @@
     },
     "/edges/https/{edge_id}/routes": {
       "post": {
-        "description": "Create an HTTPS Edge Route\n",
+        "description": "Create an HTTPS Edge Route\n\n**Required scopes:** `endpoints:write`\n",
         "operationId": "EdgesHttpsRoutesCreate",
         "parameters": [
           {
@@ -8648,12 +8788,15 @@
         "summary": "Create",
         "tags": [
           "EdgesHTTPSRoutes"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       }
     },
     "/edges/https/{edge_id}/routes/{id}": {
       "delete": {
-        "description": "Delete an HTTPS Edge Route by ID\n",
+        "description": "Delete an HTTPS Edge Route by ID\n\n**Required scopes:** `endpoints:write`\n",
         "operationId": "EdgesHttpsRoutesDelete",
         "parameters": [
           {
@@ -8692,6 +8835,9 @@
         "summary": "Delete",
         "tags": [
           "EdgesHTTPSRoutes"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       },
       "get": {
@@ -8804,6 +8950,7 @@
     },
     "/edges/https/{edge_id}/routes/{id}/backend": {
       "delete": {
+        "description": "**Required scopes:** `endpoints:write`\n",
         "operationId": "EdgeRouteBackendModuleDelete",
         "parameters": [
           {
@@ -8842,6 +8989,9 @@
         "summary": "Delete",
         "tags": [
           "EdgeRouteBackendModule"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       },
       "get": {
@@ -8950,6 +9100,7 @@
     },
     "/edges/https/{edge_id}/routes/{id}/circuit_breaker": {
       "delete": {
+        "description": "**Required scopes:** `endpoints:write`\n",
         "operationId": "EdgeRouteCircuitBreakerModuleDelete",
         "parameters": [
           {
@@ -8988,6 +9139,9 @@
         "summary": "Delete",
         "tags": [
           "EdgeRouteCircuitBreakerModule"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       },
       "get": {
@@ -9096,6 +9250,7 @@
     },
     "/edges/https/{edge_id}/routes/{id}/compression": {
       "delete": {
+        "description": "**Required scopes:** `endpoints:write`\n",
         "operationId": "EdgeRouteCompressionModuleDelete",
         "parameters": [
           {
@@ -9134,6 +9289,9 @@
         "summary": "Delete",
         "tags": [
           "EdgeRouteCompressionModule"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       },
       "get": {
@@ -9242,6 +9400,7 @@
     },
     "/edges/https/{edge_id}/routes/{id}/ip_restriction": {
       "delete": {
+        "description": "**Required scopes:** `endpoints:write`\n",
         "operationId": "EdgeRouteIpRestrictionModuleDelete",
         "parameters": [
           {
@@ -9280,6 +9439,9 @@
         "summary": "Delete",
         "tags": [
           "EdgeRouteIPRestrictionModule"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       },
       "get": {
@@ -9388,6 +9550,7 @@
     },
     "/edges/https/{edge_id}/routes/{id}/oauth": {
       "delete": {
+        "description": "**Required scopes:** `endpoints:write`\n",
         "operationId": "EdgeRouteOAuthModuleDelete",
         "parameters": [
           {
@@ -9426,6 +9589,9 @@
         "summary": "Delete",
         "tags": [
           "EdgeRouteOAuthModule"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       },
       "get": {
@@ -9534,6 +9700,7 @@
     },
     "/edges/https/{edge_id}/routes/{id}/oidc": {
       "delete": {
+        "description": "**Required scopes:** `endpoints:write`\n",
         "operationId": "EdgeRouteOidcModuleDelete",
         "parameters": [
           {
@@ -9572,6 +9739,9 @@
         "summary": "Delete",
         "tags": [
           "EdgeRouteOIDCModule"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       },
       "get": {
@@ -9680,6 +9850,7 @@
     },
     "/edges/https/{edge_id}/routes/{id}/request_headers": {
       "delete": {
+        "description": "**Required scopes:** `endpoints:write`\n",
         "operationId": "EdgeRouteRequestHeadersModuleDelete",
         "parameters": [
           {
@@ -9718,6 +9889,9 @@
         "summary": "Delete",
         "tags": [
           "EdgeRouteRequestHeadersModule"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       },
       "get": {
@@ -9826,6 +10000,7 @@
     },
     "/edges/https/{edge_id}/routes/{id}/response_headers": {
       "delete": {
+        "description": "**Required scopes:** `endpoints:write`\n",
         "operationId": "EdgeRouteResponseHeadersModuleDelete",
         "parameters": [
           {
@@ -9864,6 +10039,9 @@
         "summary": "Delete",
         "tags": [
           "EdgeRouteResponseHeadersModule"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       },
       "get": {
@@ -9972,6 +10150,7 @@
     },
     "/edges/https/{edge_id}/routes/{id}/saml": {
       "delete": {
+        "description": "**Required scopes:** `endpoints:write`\n",
         "operationId": "EdgeRouteSamlModuleDelete",
         "parameters": [
           {
@@ -10010,6 +10189,9 @@
         "summary": "Delete",
         "tags": [
           "EdgeRouteSAMLModule"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       },
       "get": {
@@ -10118,6 +10300,7 @@
     },
     "/edges/https/{edge_id}/routes/{id}/traffic_policy": {
       "delete": {
+        "description": "**Required scopes:** `endpoints:write`\n",
         "operationId": "EdgeRouteTrafficPolicyModuleDelete",
         "parameters": [
           {
@@ -10156,6 +10339,9 @@
         "summary": "Delete",
         "tags": [
           "EdgeRouteTrafficPolicyModule"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       },
       "get": {
@@ -10264,6 +10450,7 @@
     },
     "/edges/https/{edge_id}/routes/{id}/user_agent_filter": {
       "delete": {
+        "description": "**Required scopes:** `endpoints:write`\n",
         "operationId": "EdgeRouteUserAgentFilterModuleDelete",
         "parameters": [
           {
@@ -10302,6 +10489,9 @@
         "summary": "Delete",
         "tags": [
           "EdgeRouteUserAgentFilterModule"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       },
       "get": {
@@ -10410,6 +10600,7 @@
     },
     "/edges/https/{edge_id}/routes/{id}/webhook_verification": {
       "delete": {
+        "description": "**Required scopes:** `endpoints:write`\n",
         "operationId": "EdgeRouteWebhookVerificationModuleDelete",
         "parameters": [
           {
@@ -10448,6 +10639,9 @@
         "summary": "Delete",
         "tags": [
           "EdgeRouteWebhookVerificationModule"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       },
       "get": {
@@ -10556,6 +10750,7 @@
     },
     "/edges/https/{edge_id}/routes/{id}/websocket_tcp_converter": {
       "delete": {
+        "description": "**Required scopes:** `endpoints:write`\n",
         "operationId": "EdgeRouteWebsocketTcpConverterModuleDelete",
         "parameters": [
           {
@@ -10594,6 +10789,9 @@
         "summary": "Delete",
         "tags": [
           "EdgeRouteWebsocketTCPConverterModule"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       },
       "get": {
@@ -10826,6 +11024,7 @@
     },
     "/edges/https/{id}/mutual_tls": {
       "delete": {
+        "description": "**Required scopes:** `endpoints:write`\n",
         "operationId": "HttpsEdgeMutualTlsModuleDelete",
         "parameters": [
           {
@@ -10855,6 +11054,9 @@
         "summary": "Delete",
         "tags": [
           "HTTPSEdgeMutualTLSModule"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       },
       "get": {
@@ -10946,6 +11148,7 @@
     },
     "/edges/https/{id}/tls_termination": {
       "delete": {
+        "description": "**Required scopes:** `endpoints:write`\n",
         "operationId": "HttpsEdgeTlsTerminationModuleDelete",
         "parameters": [
           {
@@ -10975,6 +11178,9 @@
         "summary": "Delete",
         "tags": [
           "HTTPSEdgeTLSTerminationModule"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       },
       "get": {
@@ -11279,6 +11485,7 @@
     },
     "/edges/tcp/{id}/backend": {
       "delete": {
+        "description": "**Required scopes:** `endpoints:write`\n",
         "operationId": "TcpEdgeBackendModuleDelete",
         "parameters": [
           {
@@ -11308,6 +11515,9 @@
         "summary": "Delete",
         "tags": [
           "TCPEdgeBackendModule"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       },
       "get": {
@@ -11399,6 +11609,7 @@
     },
     "/edges/tcp/{id}/ip_restriction": {
       "delete": {
+        "description": "**Required scopes:** `endpoints:write`\n",
         "operationId": "TcpEdgeIpRestrictionModuleDelete",
         "parameters": [
           {
@@ -11428,6 +11639,9 @@
         "summary": "Delete",
         "tags": [
           "TCPEdgeIPRestrictionModule"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       },
       "get": {
@@ -11519,6 +11733,7 @@
     },
     "/edges/tcp/{id}/traffic_policy": {
       "delete": {
+        "description": "**Required scopes:** `endpoints:write`\n",
         "operationId": "TcpEdgeTrafficPolicyModuleDelete",
         "parameters": [
           {
@@ -11548,6 +11763,9 @@
         "summary": "Delete",
         "tags": [
           "TCPEdgeTrafficPolicyModule"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       },
       "get": {
@@ -11852,6 +12070,7 @@
     },
     "/edges/tls/{id}/backend": {
       "delete": {
+        "description": "**Required scopes:** `endpoints:write`\n",
         "operationId": "TlsEdgeBackendModuleDelete",
         "parameters": [
           {
@@ -11881,6 +12100,9 @@
         "summary": "Delete",
         "tags": [
           "TLSEdgeBackendModule"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       },
       "get": {
@@ -11972,6 +12194,7 @@
     },
     "/edges/tls/{id}/ip_restriction": {
       "delete": {
+        "description": "**Required scopes:** `endpoints:write`\n",
         "operationId": "TlsEdgeIpRestrictionModuleDelete",
         "parameters": [
           {
@@ -12001,6 +12224,9 @@
         "summary": "Delete",
         "tags": [
           "TLSEdgeIPRestrictionModule"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       },
       "get": {
@@ -12092,6 +12318,7 @@
     },
     "/edges/tls/{id}/mutual_tls": {
       "delete": {
+        "description": "**Required scopes:** `endpoints:write`\n",
         "operationId": "TlsEdgeMutualTlsModuleDelete",
         "parameters": [
           {
@@ -12121,6 +12348,9 @@
         "summary": "Delete",
         "tags": [
           "TLSEdgeMutualTLSModule"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       },
       "get": {
@@ -12212,6 +12442,7 @@
     },
     "/edges/tls/{id}/tls_termination": {
       "delete": {
+        "description": "**Required scopes:** `endpoints:write`\n",
         "operationId": "TlsEdgeTlsTerminationModuleDelete",
         "parameters": [
           {
@@ -12241,6 +12472,9 @@
         "summary": "Delete",
         "tags": [
           "TLSEdgeTLSTerminationModule"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       },
       "get": {
@@ -12332,6 +12566,7 @@
     },
     "/edges/tls/{id}/traffic_policy": {
       "delete": {
+        "description": "**Required scopes:** `endpoints:write`\n",
         "operationId": "TlsEdgeTrafficPolicyModuleDelete",
         "parameters": [
           {
@@ -12361,6 +12596,9 @@
         "summary": "Delete",
         "tags": [
           "TLSEdgeTrafficPolicyModule"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       },
       "get": {
@@ -12452,7 +12690,7 @@
     },
     "/endpoints": {
       "get": {
-        "description": "List all active endpoints on the account\n",
+        "description": "List all active endpoints on the account\n\n**Required scopes:** `endpoints:read`\n",
         "operationId": "EndpointsList",
         "parameters": [
           {
@@ -12507,10 +12745,13 @@
         "summary": "List",
         "tags": [
           "Endpoints"
+        ],
+        "x-required-scopes": [
+          "endpoints:read"
         ]
       },
       "post": {
-        "description": "Create an endpoint, currently available only for Cloud Endpoints\n",
+        "description": "Create an endpoint, currently available only for Cloud Endpoints\n\n**Required scopes:** `endpoints:write`, and `domains:write` when ngrok must reserve a new domain for a public HTTP, HTTPS, or TLS endpoint, because no domain or wildcard reservation on the account covers the hostname\n",
         "operationId": "EndpointsCreate",
         "parameters": [
           {
@@ -12547,12 +12788,21 @@
         "summary": "Create",
         "tags": [
           "Endpoints"
+        ],
+        "x-conditional-scopes": [
+          {
+            "scope": "domains:write",
+            "when": "ngrok must reserve a new domain for a public HTTP, HTTPS, or TLS endpoint, because no domain or wildcard reservation on the account covers the hostname"
+          }
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       }
     },
     "/endpoints/{id}": {
       "delete": {
-        "description": "Delete an Endpoint by ID, currently available only for Cloud Endpoints\n",
+        "description": "Delete an Endpoint by ID, currently available only for Cloud Endpoints\n\n**Required scopes:** `endpoints:write`\n",
         "operationId": "EndpointsDelete",
         "parameters": [
           {
@@ -12582,10 +12832,13 @@
         "summary": "Delete",
         "tags": [
           "Endpoints"
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       },
       "get": {
-        "description": "Get the status of an endpoint by ID\n",
+        "description": "Get the status of an endpoint by ID\n\n**Required scopes:** `endpoints:read`\n",
         "operationId": "EndpointsGet",
         "parameters": [
           {
@@ -12622,10 +12875,13 @@
         "summary": "Get",
         "tags": [
           "Endpoints"
+        ],
+        "x-required-scopes": [
+          "endpoints:read"
         ]
       },
       "patch": {
-        "description": "Update an Endpoint by ID, currently available only for Cloud Endpoints\n",
+        "description": "Update an Endpoint by ID, currently available only for Cloud Endpoints\n\n**Required scopes:** `endpoints:write`, and `domains:write` when ngrok must reserve a new domain for a public HTTP, HTTPS, or TLS endpoint, because no domain or wildcard reservation on the account covers the hostname\n",
         "operationId": "EndpointsUpdate",
         "parameters": [
           {
@@ -12671,12 +12927,21 @@
         "summary": "Update",
         "tags": [
           "Endpoints"
+        ],
+        "x-conditional-scopes": [
+          {
+            "scope": "domains:write",
+            "when": "ngrok must reserve a new domain for a public HTTP, HTTPS, or TLS endpoint, because no domain or wildcard reservation on the account covers the hostname"
+          }
+        ],
+        "x-required-scopes": [
+          "endpoints:write"
         ]
       }
     },
     "/event_destinations": {
       "get": {
-        "description": "List all Event Destinations on this account.\n",
+        "description": "List all Event Destinations on this account.\n\n**Required scopes:** `events:read`\n",
         "operationId": "EventDestinationsList",
         "parameters": [
           {
@@ -12731,10 +12996,13 @@
         "summary": "List",
         "tags": [
           "EventDestinations"
+        ],
+        "x-required-scopes": [
+          "events:read"
         ]
       },
       "post": {
-        "description": "Create a new Event Destination. It will not apply to anything until it is associated with an Event Subscription.\n",
+        "description": "Create a new Event Destination. It will not apply to anything until it is associated with an Event Subscription.\n\n**Required scopes:** `events:write`\n",
         "operationId": "EventDestinationsCreate",
         "parameters": [
           {
@@ -12771,12 +13039,15 @@
         "summary": "Create",
         "tags": [
           "EventDestinations"
+        ],
+        "x-required-scopes": [
+          "events:write"
         ]
       }
     },
     "/event_destinations/{id}": {
       "delete": {
-        "description": "Delete an Event Destination. If the Event Destination is still referenced by an Event Subscription.\n",
+        "description": "Delete an Event Destination. If the Event Destination is still referenced by an Event Subscription.\n\n**Required scopes:** `events:read`, `events:write`\n",
         "operationId": "EventDestinationsDelete",
         "parameters": [
           {
@@ -12806,10 +13077,14 @@
         "summary": "Delete",
         "tags": [
           "EventDestinations"
+        ],
+        "x-required-scopes": [
+          "events:read",
+          "events:write"
         ]
       },
       "get": {
-        "description": "Get detailed information about an Event Destination by ID.\n",
+        "description": "Get detailed information about an Event Destination by ID.\n\n**Required scopes:** `events:read`\n",
         "operationId": "EventDestinationsGet",
         "parameters": [
           {
@@ -12846,10 +13121,13 @@
         "summary": "Get",
         "tags": [
           "EventDestinations"
+        ],
+        "x-required-scopes": [
+          "events:read"
         ]
       },
       "patch": {
-        "description": "Update attributes of an Event Destination.\n",
+        "description": "Update attributes of an Event Destination.\n\n**Required scopes:** `events:read`, `events:write`\n",
         "operationId": "EventDestinationsUpdate",
         "parameters": [
           {
@@ -12895,12 +13173,16 @@
         "summary": "Update",
         "tags": [
           "EventDestinations"
+        ],
+        "x-required-scopes": [
+          "events:read",
+          "events:write"
         ]
       }
     },
     "/event_subscriptions": {
       "get": {
-        "description": "List this Account's Event Subscriptions.\n",
+        "description": "List this Account's Event Subscriptions.\n\n**Required scopes:** `events:read`\n",
         "operationId": "EventSubscriptionsList",
         "parameters": [
           {
@@ -12955,10 +13237,13 @@
         "summary": "List",
         "tags": [
           "EventSubscriptions"
+        ],
+        "x-required-scopes": [
+          "events:read"
         ]
       },
       "post": {
-        "description": "Create an Event Subscription.\n",
+        "description": "Create an Event Subscription.\n\n**Required scopes:** `events:write`\n",
         "operationId": "EventSubscriptionsCreate",
         "parameters": [
           {
@@ -12995,12 +13280,15 @@
         "summary": "Create",
         "tags": [
           "EventSubscriptions"
+        ],
+        "x-required-scopes": [
+          "events:write"
         ]
       }
     },
     "/event_subscriptions/{id}": {
       "delete": {
-        "description": "Delete an Event Subscription.\n",
+        "description": "Delete an Event Subscription.\n\n**Required scopes:** `events:read`, `events:write`\n",
         "operationId": "EventSubscriptionsDelete",
         "parameters": [
           {
@@ -13030,10 +13318,14 @@
         "summary": "Delete",
         "tags": [
           "EventSubscriptions"
+        ],
+        "x-required-scopes": [
+          "events:read",
+          "events:write"
         ]
       },
       "get": {
-        "description": "Get an Event Subscription by ID.\n",
+        "description": "Get an Event Subscription by ID.\n\n**Required scopes:** `events:read`\n",
         "operationId": "EventSubscriptionsGet",
         "parameters": [
           {
@@ -13070,10 +13362,13 @@
         "summary": "Get",
         "tags": [
           "EventSubscriptions"
+        ],
+        "x-required-scopes": [
+          "events:read"
         ]
       },
       "patch": {
-        "description": "Update an Event Subscription.\n",
+        "description": "Update an Event Subscription.\n\n**Required scopes:** `events:read`, `events:write`\n",
         "operationId": "EventSubscriptionsUpdate",
         "parameters": [
           {
@@ -13119,12 +13414,16 @@
         "summary": "Update",
         "tags": [
           "EventSubscriptions"
+        ],
+        "x-required-scopes": [
+          "events:read",
+          "events:write"
         ]
       }
     },
     "/event_subscriptions/{subscription_id}/sources": {
       "get": {
-        "description": "List the types for which this event subscription will trigger\n",
+        "description": "List the types for which this event subscription will trigger\n\n**Required scopes:** `events:read`\n",
         "operationId": "EventSourcesList",
         "parameters": [
           {
@@ -13161,10 +13460,13 @@
         "summary": "List",
         "tags": [
           "EventSources"
+        ],
+        "x-required-scopes": [
+          "events:read"
         ]
       },
       "post": {
-        "description": "Add an additional type for which this event subscription will trigger\n",
+        "description": "Add an additional type for which this event subscription will trigger\n\n**Required scopes:** `events:write`\n",
         "operationId": "EventSourcesCreate",
         "parameters": [
           {
@@ -13210,12 +13512,15 @@
         "summary": "Create",
         "tags": [
           "EventSources"
+        ],
+        "x-required-scopes": [
+          "events:write"
         ]
       }
     },
     "/event_subscriptions/{subscription_id}/sources/{type}": {
       "delete": {
-        "description": "Remove a type for which this event subscription will trigger\n",
+        "description": "Remove a type for which this event subscription will trigger\n\n**Required scopes:** `events:write`\n",
         "operationId": "EventSourcesDelete",
         "parameters": [
           {
@@ -13254,10 +13559,13 @@
         "summary": "Delete",
         "tags": [
           "EventSources"
+        ],
+        "x-required-scopes": [
+          "events:write"
         ]
       },
       "get": {
-        "description": "Get the details for a given type that triggers for the given event subscription\n",
+        "description": "Get the details for a given type that triggers for the given event subscription\n\n**Required scopes:** `events:read`\n",
         "operationId": "EventSourcesGet",
         "parameters": [
           {
@@ -13303,10 +13611,13 @@
         "summary": "Get",
         "tags": [
           "EventSources"
+        ],
+        "x-required-scopes": [
+          "events:read"
         ]
       },
       "patch": {
-        "description": "Update the type for which this event subscription will trigger\n",
+        "description": "Update the type for which this event subscription will trigger\n\n**Required scopes:** `events:write`\n",
         "operationId": "EventSourcesUpdate",
         "parameters": [
           {
@@ -13361,12 +13672,15 @@
         "summary": "Update",
         "tags": [
           "EventSources"
+        ],
+        "x-required-scopes": [
+          "events:write"
         ]
       }
     },
     "/ip_policies": {
       "get": {
-        "description": "List all IP policies on this account\n",
+        "description": "List all IP policies on this account\n\n**Required scopes:** `ip-policies:read`\n",
         "operationId": "IpPoliciesList",
         "parameters": [
           {
@@ -13421,10 +13735,13 @@
         "summary": "List",
         "tags": [
           "IPPolicies"
+        ],
+        "x-required-scopes": [
+          "ip-policies:read"
         ]
       },
       "post": {
-        "description": "Create a new IP policy. It will not apply to any traffic until you associate to a traffic source via an endpoint configuration or IP restriction.\n",
+        "description": "Create a new IP policy. It will not apply to any traffic until you associate to a traffic source via an endpoint configuration or IP restriction.\n\n**Required scopes:** `ip-policies:write`\n",
         "operationId": "IpPoliciesCreate",
         "parameters": [
           {
@@ -13461,12 +13778,15 @@
         "summary": "Create",
         "tags": [
           "IPPolicies"
+        ],
+        "x-required-scopes": [
+          "ip-policies:write"
         ]
       }
     },
     "/ip_policies/{id}": {
       "delete": {
-        "description": "Delete an IP policy. If the IP policy is referenced by another object for the purposes of traffic restriction it will be treated as if the IP policy remains but has zero rules.\n",
+        "description": "Delete an IP policy. If the IP policy is referenced by another object for the purposes of traffic restriction it will be treated as if the IP policy remains but has zero rules.\n\n**Required scopes:** `ip-policies:read`, `ip-policies:write`\n",
         "operationId": "IpPoliciesDelete",
         "parameters": [
           {
@@ -13496,10 +13816,14 @@
         "summary": "Delete",
         "tags": [
           "IPPolicies"
+        ],
+        "x-required-scopes": [
+          "ip-policies:read",
+          "ip-policies:write"
         ]
       },
       "get": {
-        "description": "Get detailed information about an IP policy by ID.\n",
+        "description": "Get detailed information about an IP policy by ID.\n\n**Required scopes:** `ip-policies:read`\n",
         "operationId": "IpPoliciesGet",
         "parameters": [
           {
@@ -13536,10 +13860,13 @@
         "summary": "Get",
         "tags": [
           "IPPolicies"
+        ],
+        "x-required-scopes": [
+          "ip-policies:read"
         ]
       },
       "patch": {
-        "description": "Update attributes of an IP policy by ID\n",
+        "description": "Update attributes of an IP policy by ID\n\n**Required scopes:** `ip-policies:read`, `ip-policies:write`\n",
         "operationId": "IpPoliciesUpdate",
         "parameters": [
           {
@@ -13584,12 +13911,16 @@
         "summary": "Update",
         "tags": [
           "IPPolicies"
+        ],
+        "x-required-scopes": [
+          "ip-policies:read",
+          "ip-policies:write"
         ]
       }
     },
     "/ip_policy_rules": {
       "get": {
-        "description": "List all IP policy rules on this account\n",
+        "description": "List all IP policy rules on this account\n\n**Required scopes:** `ip-policies:read`\n",
         "operationId": "IpPolicyRulesList",
         "parameters": [
           {
@@ -13644,10 +13975,13 @@
         "summary": "List",
         "tags": [
           "IPPolicyRules"
+        ],
+        "x-required-scopes": [
+          "ip-policies:read"
         ]
       },
       "post": {
-        "description": "Create a new IP policy rule attached to an IP Policy.\n",
+        "description": "Create a new IP policy rule attached to an IP Policy.\n\n**Required scopes:** `ip-policies:write`\n",
         "operationId": "IpPolicyRulesCreate",
         "parameters": [
           {
@@ -13684,12 +14018,15 @@
         "summary": "Create",
         "tags": [
           "IPPolicyRules"
+        ],
+        "x-required-scopes": [
+          "ip-policies:write"
         ]
       }
     },
     "/ip_policy_rules/{id}": {
       "delete": {
-        "description": "Delete an IP policy rule.\n",
+        "description": "Delete an IP policy rule.\n\n**Required scopes:** `ip-policies:read`, `ip-policies:write`\n",
         "operationId": "IpPolicyRulesDelete",
         "parameters": [
           {
@@ -13719,10 +14056,14 @@
         "summary": "Delete",
         "tags": [
           "IPPolicyRules"
+        ],
+        "x-required-scopes": [
+          "ip-policies:read",
+          "ip-policies:write"
         ]
       },
       "get": {
-        "description": "Get detailed information about an IP policy rule by ID.\n",
+        "description": "Get detailed information about an IP policy rule by ID.\n\n**Required scopes:** `ip-policies:read`\n",
         "operationId": "IpPolicyRulesGet",
         "parameters": [
           {
@@ -13759,10 +14100,13 @@
         "summary": "Get",
         "tags": [
           "IPPolicyRules"
+        ],
+        "x-required-scopes": [
+          "ip-policies:read"
         ]
       },
       "patch": {
-        "description": "Update attributes of an IP policy rule by ID\n",
+        "description": "Update attributes of an IP policy rule by ID\n\n**Required scopes:** `ip-policies:read`, `ip-policies:write`\n",
         "operationId": "IpPolicyRulesUpdate",
         "parameters": [
           {
@@ -13807,6 +14151,10 @@
         "summary": "Update",
         "tags": [
           "IPPolicyRules"
+        ],
+        "x-required-scopes": [
+          "ip-policies:read",
+          "ip-policies:write"
         ]
       }
     },
@@ -13870,7 +14218,7 @@
         ]
       },
       "post": {
-        "description": "Create a new IP restriction\n",
+        "description": "Create a new IP restriction\n\n**Required scopes:** `ip-restrictions:write`\n",
         "operationId": "IpRestrictionsCreate",
         "parameters": [
           {
@@ -13907,12 +14255,15 @@
         "summary": "Create",
         "tags": [
           "IPRestrictions"
+        ],
+        "x-required-scopes": [
+          "ip-restrictions:write"
         ]
       }
     },
     "/ip_restrictions/{id}": {
       "delete": {
-        "description": "Delete an IP restriction\n",
+        "description": "Delete an IP restriction\n\n**Required scopes:** `ip-restrictions:read`, `ip-restrictions:write`\n",
         "operationId": "IpRestrictionsDelete",
         "parameters": [
           {
@@ -13942,10 +14293,14 @@
         "summary": "Delete",
         "tags": [
           "IPRestrictions"
+        ],
+        "x-required-scopes": [
+          "ip-restrictions:read",
+          "ip-restrictions:write"
         ]
       },
       "get": {
-        "description": "Get detailed information about an IP restriction\n",
+        "description": "Get detailed information about an IP restriction\n\n**Required scopes:** `ip-restrictions:read`\n",
         "operationId": "IpRestrictionsGet",
         "parameters": [
           {
@@ -13982,10 +14337,13 @@
         "summary": "Get",
         "tags": [
           "IPRestrictions"
+        ],
+        "x-required-scopes": [
+          "ip-restrictions:read"
         ]
       },
       "patch": {
-        "description": "Update attributes of an IP restriction by ID\n",
+        "description": "Update attributes of an IP restriction by ID\n\n**Required scopes:** `ip-restrictions:read`, `ip-restrictions:write`\n",
         "operationId": "IpRestrictionsUpdate",
         "parameters": [
           {
@@ -14030,12 +14388,16 @@
         "summary": "Update",
         "tags": [
           "IPRestrictions"
+        ],
+        "x-required-scopes": [
+          "ip-restrictions:read",
+          "ip-restrictions:write"
         ]
       }
     },
     "/reserved_addrs": {
       "get": {
-        "description": "List all reserved addresses on this account.\n",
+        "description": "List all reserved addresses on this account.\n\n**Required scopes:** `tcp-addrs:read`\n",
         "operationId": "ReservedAddrsList",
         "parameters": [
           {
@@ -14090,10 +14452,13 @@
         "summary": "List",
         "tags": [
           "ReservedAddrs"
+        ],
+        "x-required-scopes": [
+          "tcp-addrs:read"
         ]
       },
       "post": {
-        "description": "Create a new reserved address.\n",
+        "description": "Create a new reserved address.\n\n**Required scopes:** `tcp-addrs:write`\n",
         "operationId": "ReservedAddrsCreate",
         "parameters": [
           {
@@ -14130,12 +14495,15 @@
         "summary": "Create",
         "tags": [
           "ReservedAddrs"
+        ],
+        "x-required-scopes": [
+          "tcp-addrs:write"
         ]
       }
     },
     "/reserved_addrs/{id}": {
       "delete": {
-        "description": "Delete a reserved address.\n",
+        "description": "Delete a reserved address.\n\n**Required scopes:** `tcp-addrs:read`, `tcp-addrs:write`\n",
         "operationId": "ReservedAddrsDelete",
         "parameters": [
           {
@@ -14165,10 +14533,14 @@
         "summary": "Delete",
         "tags": [
           "ReservedAddrs"
+        ],
+        "x-required-scopes": [
+          "tcp-addrs:read",
+          "tcp-addrs:write"
         ]
       },
       "get": {
-        "description": "Get the details of a reserved address.\n",
+        "description": "Get the details of a reserved address.\n\n**Required scopes:** `tcp-addrs:read`\n",
         "operationId": "ReservedAddrsGet",
         "parameters": [
           {
@@ -14205,10 +14577,13 @@
         "summary": "Get",
         "tags": [
           "ReservedAddrs"
+        ],
+        "x-required-scopes": [
+          "tcp-addrs:read"
         ]
       },
       "patch": {
-        "description": "Update the attributes of a reserved address.\n",
+        "description": "Update the attributes of a reserved address.\n\n**Required scopes:** `tcp-addrs:read`, `tcp-addrs:write`\n",
         "operationId": "ReservedAddrsUpdate",
         "parameters": [
           {
@@ -14253,12 +14628,16 @@
         "summary": "Update",
         "tags": [
           "ReservedAddrs"
+        ],
+        "x-required-scopes": [
+          "tcp-addrs:read",
+          "tcp-addrs:write"
         ]
       }
     },
     "/reserved_domains": {
       "get": {
-        "description": "List all reserved domains on this account.\n",
+        "description": "List all reserved domains on this account.\n\n**Required scopes:** `domains:read`\n",
         "operationId": "ReservedDomainsList",
         "parameters": [
           {
@@ -14313,10 +14692,13 @@
         "summary": "List",
         "tags": [
           "ReservedDomains"
+        ],
+        "x-required-scopes": [
+          "domains:read"
         ]
       },
       "post": {
-        "description": "Create a new reserved domain.\n",
+        "description": "Create a new reserved domain.\n\n**Required scopes:** `domains:write`\n",
         "operationId": "ReservedDomainsCreate",
         "parameters": [
           {
@@ -14353,12 +14735,15 @@
         "summary": "Create",
         "tags": [
           "ReservedDomains"
+        ],
+        "x-required-scopes": [
+          "domains:write"
         ]
       }
     },
     "/reserved_domains/{id}": {
       "delete": {
-        "description": "Delete a reserved domain.\n",
+        "description": "Delete a reserved domain.\n\n**Required scopes:** `domains:read`, `domains:write`\n",
         "operationId": "ReservedDomainsDelete",
         "parameters": [
           {
@@ -14388,10 +14773,14 @@
         "summary": "Delete",
         "tags": [
           "ReservedDomains"
+        ],
+        "x-required-scopes": [
+          "domains:read",
+          "domains:write"
         ]
       },
       "get": {
-        "description": "Get the details of a reserved domain.\n",
+        "description": "Get the details of a reserved domain.\n\n**Required scopes:** `domains:read`\n",
         "operationId": "ReservedDomainsGet",
         "parameters": [
           {
@@ -14428,10 +14817,13 @@
         "summary": "Get",
         "tags": [
           "ReservedDomains"
+        ],
+        "x-required-scopes": [
+          "domains:read"
         ]
       },
       "patch": {
-        "description": "Update the attributes of a reserved domain.\n",
+        "description": "Update the attributes of a reserved domain.\n\n**Required scopes:** `domains:read`, `domains:write`\n",
         "operationId": "ReservedDomainsUpdate",
         "parameters": [
           {
@@ -14476,12 +14868,16 @@
         "summary": "Update",
         "tags": [
           "ReservedDomains"
+        ],
+        "x-required-scopes": [
+          "domains:read",
+          "domains:write"
         ]
       }
     },
     "/reserved_domains/{id}/certificate": {
       "delete": {
-        "description": "Detach the certificate attached to a reserved domain.\n",
+        "description": "Detach the certificate attached to a reserved domain.\n\n**Required scopes:** `domains:read`, `domains:write`\n",
         "operationId": "ReservedDomainsDeleteCertificate",
         "parameters": [
           {
@@ -14511,12 +14907,16 @@
         "summary": "DeleteCertificate",
         "tags": [
           "ReservedDomains"
+        ],
+        "x-required-scopes": [
+          "domains:read",
+          "domains:write"
         ]
       }
     },
     "/reserved_domains/{id}/certificate_management_policy": {
       "delete": {
-        "description": "Detach the certificate management policy attached to a reserved domain.\n",
+        "description": "Detach the certificate management policy attached to a reserved domain.\n\n**Required scopes:** `domains:read`, `domains:write`\n",
         "operationId": "ReservedDomainsDeleteCertificateManagementPolicy",
         "parameters": [
           {
@@ -14546,12 +14946,16 @@
         "summary": "DeleteCertificateManagementPolicy",
         "tags": [
           "ReservedDomains"
+        ],
+        "x-required-scopes": [
+          "domains:read",
+          "domains:write"
         ]
       }
     },
     "/service_users": {
       "get": {
-        "description": "List all service users in this account.\n",
+        "description": "List all service users in this account.\n\n**Required scopes:** `service-users:read`\n",
         "operationId": "ServiceUsersList",
         "parameters": [
           {
@@ -14606,10 +15010,13 @@
         "summary": "List",
         "tags": [
           "ServiceUsers"
+        ],
+        "x-required-scopes": [
+          "service-users:read"
         ]
       },
       "post": {
-        "description": "Create a new service user\n",
+        "description": "Create a new service user\n\n**Required scopes:** `service-users:write`\n",
         "operationId": "ServiceUsersCreate",
         "parameters": [
           {
@@ -14646,6 +15053,9 @@
         "summary": "Create",
         "tags": [
           "ServiceUsers"
+        ],
+        "x-required-scopes": [
+          "service-users:write"
         ]
       }
     },
@@ -14724,7 +15134,7 @@
         ]
       },
       "patch": {
-        "description": "Update attributes of a service user by ID.\n",
+        "description": "Update attributes of a service user by ID.\n\n**Required scopes:** `service-users:write`\n",
         "operationId": "ServiceUsersUpdate",
         "parameters": [
           {
@@ -14769,12 +15179,15 @@
         "summary": "Update",
         "tags": [
           "ServiceUsers"
+        ],
+        "x-required-scopes": [
+          "service-users:write"
         ]
       }
     },
     "/ssh_certificate_authorities": {
       "get": {
-        "description": "List all SSH Certificate Authorities on this account\n",
+        "description": "List all SSH Certificate Authorities on this account\n\n**Required scopes:** `ssh-certificate-authorities:read`\n",
         "operationId": "SshCertificateAuthoritiesList",
         "parameters": [
           {
@@ -14829,10 +15242,13 @@
         "summary": "List",
         "tags": [
           "SSHCertificateAuthorities"
+        ],
+        "x-required-scopes": [
+          "ssh-certificate-authorities:read"
         ]
       },
       "post": {
-        "description": "Create a new SSH Certificate Authority\n",
+        "description": "Create a new SSH Certificate Authority\n\n**Required scopes:** `ssh-certificate-authorities:write`\n",
         "operationId": "SshCertificateAuthoritiesCreate",
         "parameters": [
           {
@@ -14869,12 +15285,15 @@
         "summary": "Create",
         "tags": [
           "SSHCertificateAuthorities"
+        ],
+        "x-required-scopes": [
+          "ssh-certificate-authorities:write"
         ]
       }
     },
     "/ssh_certificate_authorities/{id}": {
       "delete": {
-        "description": "Delete an SSH Certificate Authority\n",
+        "description": "Delete an SSH Certificate Authority\n\n**Required scopes:** `ssh-certificate-authorities:read`, `ssh-certificate-authorities:write`\n",
         "operationId": "SshCertificateAuthoritiesDelete",
         "parameters": [
           {
@@ -14904,10 +15323,14 @@
         "summary": "Delete",
         "tags": [
           "SSHCertificateAuthorities"
+        ],
+        "x-required-scopes": [
+          "ssh-certificate-authorities:read",
+          "ssh-certificate-authorities:write"
         ]
       },
       "get": {
-        "description": "Get detailed information about an SSH Certificate Authority\n",
+        "description": "Get detailed information about an SSH Certificate Authority\n\n**Required scopes:** `ssh-certificate-authorities:read`\n",
         "operationId": "SshCertificateAuthoritiesGet",
         "parameters": [
           {
@@ -14944,10 +15367,13 @@
         "summary": "Get",
         "tags": [
           "SSHCertificateAuthorities"
+        ],
+        "x-required-scopes": [
+          "ssh-certificate-authorities:read"
         ]
       },
       "patch": {
-        "description": "Update an SSH Certificate Authority\n",
+        "description": "Update an SSH Certificate Authority\n\n**Required scopes:** `ssh-certificate-authorities:read`, `ssh-certificate-authorities:write`\n",
         "operationId": "SshCertificateAuthoritiesUpdate",
         "parameters": [
           {
@@ -14992,12 +15418,16 @@
         "summary": "Update",
         "tags": [
           "SSHCertificateAuthorities"
+        ],
+        "x-required-scopes": [
+          "ssh-certificate-authorities:read",
+          "ssh-certificate-authorities:write"
         ]
       }
     },
     "/ssh_credentials": {
       "get": {
-        "description": "List all ssh credentials on this account\n",
+        "description": "List all ssh credentials on this account\n\n**Required scopes:** `ssh-credentials:read`\n",
         "operationId": "SshCredentialsList",
         "parameters": [
           {
@@ -15052,10 +15482,13 @@
         "summary": "List",
         "tags": [
           "SSHCredentials"
+        ],
+        "x-required-scopes": [
+          "ssh-credentials:read"
         ]
       },
       "post": {
-        "description": "Create a new ssh_credential from an uploaded public SSH key. This ssh credential can be used to start new tunnels via ngrok's SSH gateway.\n",
+        "description": "Create a new ssh_credential from an uploaded public SSH key. This ssh credential can be used to start new tunnels via ngrok's SSH gateway.\n\n**Required scopes:** `ssh-credentials:write`\n",
         "operationId": "SshCredentialsCreate",
         "parameters": [
           {
@@ -15092,12 +15525,15 @@
         "summary": "Create",
         "tags": [
           "SSHCredentials"
+        ],
+        "x-required-scopes": [
+          "ssh-credentials:write"
         ]
       }
     },
     "/ssh_credentials/{id}": {
       "delete": {
-        "description": "Delete an ssh_credential by ID\n",
+        "description": "Delete an ssh_credential by ID\n\n**Required scopes:** `ssh-credentials:write`\n",
         "operationId": "SshCredentialsDelete",
         "parameters": [
           {
@@ -15127,6 +15563,9 @@
         "summary": "Delete",
         "tags": [
           "SSHCredentials"
+        ],
+        "x-required-scopes": [
+          "ssh-credentials:write"
         ]
       },
       "get": {
@@ -15170,7 +15609,7 @@
         ]
       },
       "patch": {
-        "description": "Update attributes of an ssh_credential by ID\n",
+        "description": "Update attributes of an ssh_credential by ID\n\n**Required scopes:** `ssh-credentials:write`\n",
         "operationId": "SshCredentialsUpdate",
         "parameters": [
           {
@@ -15215,12 +15654,15 @@
         "summary": "Update",
         "tags": [
           "SSHCredentials"
+        ],
+        "x-required-scopes": [
+          "ssh-credentials:write"
         ]
       }
     },
     "/ssh_host_certificates": {
       "get": {
-        "description": "List all SSH Host Certificates issued on this account\n",
+        "description": "List all SSH Host Certificates issued on this account\n\n**Required scopes:** `ssh-host-certificates:read`\n",
         "operationId": "SshHostCertificatesList",
         "parameters": [
           {
@@ -15264,10 +15706,13 @@
         "summary": "List",
         "tags": [
           "SSHHostCertificates"
+        ],
+        "x-required-scopes": [
+          "ssh-host-certificates:read"
         ]
       },
       "post": {
-        "description": "Create a new SSH Host Certificate\n",
+        "description": "Create a new SSH Host Certificate\n\n**Required scopes:** `ssh-host-certificates:write`\n",
         "operationId": "SshHostCertificatesCreate",
         "parameters": [
           {
@@ -15304,12 +15749,15 @@
         "summary": "Create",
         "tags": [
           "SSHHostCertificates"
+        ],
+        "x-required-scopes": [
+          "ssh-host-certificates:write"
         ]
       }
     },
     "/ssh_host_certificates/{id}": {
       "delete": {
-        "description": "Delete an SSH Host Certificate\n",
+        "description": "Delete an SSH Host Certificate\n\n**Required scopes:** `ssh-host-certificates:read`, `ssh-host-certificates:write`\n",
         "operationId": "SshHostCertificatesDelete",
         "parameters": [
           {
@@ -15339,10 +15787,14 @@
         "summary": "Delete",
         "tags": [
           "SSHHostCertificates"
+        ],
+        "x-required-scopes": [
+          "ssh-host-certificates:read",
+          "ssh-host-certificates:write"
         ]
       },
       "get": {
-        "description": "Get detailed information about an SSH Host Certificate\n",
+        "description": "Get detailed information about an SSH Host Certificate\n\n**Required scopes:** `ssh-host-certificates:read`\n",
         "operationId": "SshHostCertificatesGet",
         "parameters": [
           {
@@ -15379,10 +15831,13 @@
         "summary": "Get",
         "tags": [
           "SSHHostCertificates"
+        ],
+        "x-required-scopes": [
+          "ssh-host-certificates:read"
         ]
       },
       "patch": {
-        "description": "Update an SSH Host Certificate\n",
+        "description": "Update an SSH Host Certificate\n\n**Required scopes:** `ssh-host-certificates:read`, `ssh-host-certificates:write`\n",
         "operationId": "SshHostCertificatesUpdate",
         "parameters": [
           {
@@ -15427,12 +15882,16 @@
         "summary": "Update",
         "tags": [
           "SSHHostCertificates"
+        ],
+        "x-required-scopes": [
+          "ssh-host-certificates:read",
+          "ssh-host-certificates:write"
         ]
       }
     },
     "/ssh_user_certificates": {
       "get": {
-        "description": "List all SSH User Certificates issued on this account\n",
+        "description": "List all SSH User Certificates issued on this account\n\n**Required scopes:** `ssh-user-certificates:read`\n",
         "operationId": "SshUserCertificatesList",
         "parameters": [
           {
@@ -15476,10 +15935,13 @@
         "summary": "List",
         "tags": [
           "SSHUserCertificates"
+        ],
+        "x-required-scopes": [
+          "ssh-user-certificates:read"
         ]
       },
       "post": {
-        "description": "Create a new SSH User Certificate\n",
+        "description": "Create a new SSH User Certificate\n\n**Required scopes:** `ssh-user-certificates:write`\n",
         "operationId": "SshUserCertificatesCreate",
         "parameters": [
           {
@@ -15516,12 +15978,15 @@
         "summary": "Create",
         "tags": [
           "SSHUserCertificates"
+        ],
+        "x-required-scopes": [
+          "ssh-user-certificates:write"
         ]
       }
     },
     "/ssh_user_certificates/{id}": {
       "delete": {
-        "description": "Delete an SSH User Certificate\n",
+        "description": "Delete an SSH User Certificate\n\n**Required scopes:** `ssh-user-certificates:read`, `ssh-user-certificates:write`\n",
         "operationId": "SshUserCertificatesDelete",
         "parameters": [
           {
@@ -15551,10 +16016,14 @@
         "summary": "Delete",
         "tags": [
           "SSHUserCertificates"
+        ],
+        "x-required-scopes": [
+          "ssh-user-certificates:read",
+          "ssh-user-certificates:write"
         ]
       },
       "get": {
-        "description": "Get detailed information about an SSH User Certificate\n",
+        "description": "Get detailed information about an SSH User Certificate\n\n**Required scopes:** `ssh-user-certificates:read`\n",
         "operationId": "SshUserCertificatesGet",
         "parameters": [
           {
@@ -15591,10 +16060,13 @@
         "summary": "Get",
         "tags": [
           "SSHUserCertificates"
+        ],
+        "x-required-scopes": [
+          "ssh-user-certificates:read"
         ]
       },
       "patch": {
-        "description": "Update an SSH User Certificate\n",
+        "description": "Update an SSH User Certificate\n\n**Required scopes:** `ssh-user-certificates:read`, `ssh-user-certificates:write`\n",
         "operationId": "SshUserCertificatesUpdate",
         "parameters": [
           {
@@ -15639,12 +16111,16 @@
         "summary": "Update",
         "tags": [
           "SSHUserCertificates"
+        ],
+        "x-required-scopes": [
+          "ssh-user-certificates:read",
+          "ssh-user-certificates:write"
         ]
       }
     },
     "/tls_certificates": {
       "get": {
-        "description": "List all TLS certificates on this account\n",
+        "description": "List all TLS certificates on this account\n\n**Required scopes:** `tls-certificates:read`\n",
         "operationId": "TlsCertificatesList",
         "parameters": [
           {
@@ -15699,6 +16175,9 @@
         "summary": "List",
         "tags": [
           "TLSCertificates"
+        ],
+        "x-required-scopes": [
+          "tls-certificates:read"
         ]
       },
       "post": {
@@ -15817,7 +16296,7 @@
         ]
       },
       "patch": {
-        "description": "Update attributes of a TLS Certificate by ID\n",
+        "description": "Update attributes of a TLS Certificate by ID\n\n**Required scopes:** `tls-certificates:write`\n",
         "operationId": "TlsCertificatesUpdate",
         "parameters": [
           {
@@ -15862,12 +16341,15 @@
         "summary": "Update",
         "tags": [
           "TLSCertificates"
+        ],
+        "x-required-scopes": [
+          "tls-certificates:write"
         ]
       }
     },
     "/tunnel_sessions": {
       "get": {
-        "description": "List all online tunnel sessions running on this account.\n",
+        "description": "List all online tunnel sessions running on this account.\n\n**Required scopes:** `tunnel-sessions:read`\n",
         "operationId": "TunnelSessionsList",
         "parameters": [
           {
@@ -15922,12 +16404,15 @@
         "summary": "List",
         "tags": [
           "TunnelSessions"
+        ],
+        "x-required-scopes": [
+          "tunnel-sessions:read"
         ]
       }
     },
     "/tunnel_sessions/{id}": {
       "get": {
-        "description": "Get the detailed status of a tunnel session by ID\n",
+        "description": "Get the detailed status of a tunnel session by ID\n\n**Required scopes:** `tunnel-sessions:read`\n",
         "operationId": "TunnelSessionsGet",
         "parameters": [
           {
@@ -15964,12 +16449,15 @@
         "summary": "Get",
         "tags": [
           "TunnelSessions"
+        ],
+        "x-required-scopes": [
+          "tunnel-sessions:read"
         ]
       }
     },
     "/tunnel_sessions/{id}/restart": {
       "post": {
-        "description": "Issues a command instructing the ngrok agent to restart. The agent restarts itself by calling exec() on platforms that support it. This operation is notably not supported on Windows. When an agent restarts, it reconnects with a new tunnel session ID.\n",
+        "description": "Issues a command instructing the ngrok agent to restart. The agent restarts itself by calling exec() on platforms that support it. This operation is notably not supported on Windows. When an agent restarts, it reconnects with a new tunnel session ID.\n\n**Required scopes:** `tunnel-sessions:manage`, `tunnel-sessions:read`\n",
         "operationId": "TunnelSessionsRestart",
         "parameters": [
           {
@@ -16008,12 +16496,16 @@
         "summary": "Restart",
         "tags": [
           "TunnelSessions"
+        ],
+        "x-required-scopes": [
+          "tunnel-sessions:manage",
+          "tunnel-sessions:read"
         ]
       }
     },
     "/tunnel_sessions/{id}/stop": {
       "post": {
-        "description": "Issues a command instructing the ngrok agent that started this tunnel session to exit.\n",
+        "description": "Issues a command instructing the ngrok agent that started this tunnel session to exit.\n\n**Required scopes:** `tunnel-sessions:manage`, `tunnel-sessions:read`\n",
         "operationId": "TunnelSessionsStop",
         "parameters": [
           {
@@ -16052,12 +16544,16 @@
         "summary": "Stop",
         "tags": [
           "TunnelSessions"
+        ],
+        "x-required-scopes": [
+          "tunnel-sessions:manage",
+          "tunnel-sessions:read"
         ]
       }
     },
     "/tunnel_sessions/{id}/update": {
       "post": {
-        "description": "Issues a command instructing the ngrok agent to update itself to the latest version. After this call completes successfully, the ngrok agent will be in the update process. A caller should wait some amount of time to allow the update to complete (at least 10 seconds) before making a call to the Restart endpoint to request that the agent restart itself to start using the new code. This call will never update an ngrok agent to a new major version which could cause breaking compatibility issues. If you wish to update to a new major version, that must be done manually. Still, please be aware that updating your ngrok agent could break your integration. This call will fail in any of the following circumstances: there is no update available the ngrok agent's configuration disabled update checks the agent is currently in process of updating the agent has already successfully updated but has not yet been restarted\n",
+        "description": "Issues a command instructing the ngrok agent to update itself to the latest version. After this call completes successfully, the ngrok agent will be in the update process. A caller should wait some amount of time to allow the update to complete (at least 10 seconds) before making a call to the Restart endpoint to request that the agent restart itself to start using the new code. This call will never update an ngrok agent to a new major version which could cause breaking compatibility issues. If you wish to update to a new major version, that must be done manually. Still, please be aware that updating your ngrok agent could break your integration. This call will fail in any of the following circumstances: there is no update available the ngrok agent's configuration disabled update checks the agent is currently in process of updating the agent has already successfully updated but has not yet been restarted\n\n**Required scopes:** `tunnel-sessions:manage`, `tunnel-sessions:read`\n",
         "operationId": "TunnelSessionsUpdate",
         "parameters": [
           {
@@ -16095,6 +16591,10 @@
         "summary": "Update",
         "tags": [
           "TunnelSessions"
+        ],
+        "x-required-scopes": [
+          "tunnel-sessions:manage",
+          "tunnel-sessions:read"
         ]
       }
     },
@@ -16191,7 +16691,7 @@
     },
     "/vault_secrets": {
       "get": {
-        "description": "List all Secrets owned by account\n",
+        "description": "List all Secrets owned by account\n\n**Required scopes:** `vaults:read`\n",
         "operationId": "SecretsList",
         "parameters": [
           {
@@ -16246,10 +16746,13 @@
         "summary": "List",
         "tags": [
           "Secrets"
+        ],
+        "x-required-scopes": [
+          "vaults:read"
         ]
       },
       "post": {
-        "description": "Create a new Secret\n",
+        "description": "Create a new Secret\n\n**Required scopes:** `vaults:write`\n",
         "operationId": "SecretsCreate",
         "parameters": [
           {
@@ -16286,12 +16789,15 @@
         "summary": "Create",
         "tags": [
           "Secrets"
+        ],
+        "x-required-scopes": [
+          "vaults:write"
         ]
       }
     },
     "/vault_secrets/{id}": {
       "delete": {
-        "description": "Delete a Secret\n",
+        "description": "Delete a Secret\n\n**Required scopes:** `vaults:write`\n",
         "operationId": "SecretsDelete",
         "parameters": [
           {
@@ -16321,6 +16827,9 @@
         "summary": "Delete",
         "tags": [
           "Secrets"
+        ],
+        "x-required-scopes": [
+          "vaults:write"
         ]
       },
       "get": {
@@ -16364,7 +16873,7 @@
         ]
       },
       "patch": {
-        "description": "Update an existing Secret by ID\n",
+        "description": "Update an existing Secret by ID\n\n**Required scopes:** `vaults:write`\n",
         "operationId": "SecretsUpdate",
         "parameters": [
           {
@@ -16410,12 +16919,15 @@
         "summary": "Update",
         "tags": [
           "Secrets"
+        ],
+        "x-required-scopes": [
+          "vaults:write"
         ]
       }
     },
     "/vaults": {
       "get": {
-        "description": "List all Vaults owned by account\n",
+        "description": "List all Vaults owned by account\n\n**Required scopes:** `vaults:read`\n",
         "operationId": "VaultsList",
         "parameters": [
           {
@@ -16470,10 +16982,13 @@
         "summary": "List",
         "tags": [
           "Vaults"
+        ],
+        "x-required-scopes": [
+          "vaults:read"
         ]
       },
       "post": {
-        "description": "Create a new Vault\n",
+        "description": "Create a new Vault\n\n**Required scopes:** `vaults:write`\n",
         "operationId": "VaultsCreate",
         "parameters": [
           {
@@ -16510,12 +17025,15 @@
         "summary": "Create",
         "tags": [
           "Vaults"
+        ],
+        "x-required-scopes": [
+          "vaults:write"
         ]
       }
     },
     "/vaults/{id}": {
       "delete": {
-        "description": "Delete a Vault\n",
+        "description": "Delete a Vault\n\n**Required scopes:** `vaults:write`\n",
         "operationId": "VaultsDelete",
         "parameters": [
           {
@@ -16545,6 +17063,9 @@
         "summary": "Delete",
         "tags": [
           "Vaults"
+        ],
+        "x-required-scopes": [
+          "vaults:write"
         ]
       },
       "get": {
@@ -16588,7 +17109,7 @@
         ]
       },
       "patch": {
-        "description": "Update an existing Vault by ID\n",
+        "description": "Update an existing Vault by ID\n\n**Required scopes:** `vaults:write`\n",
         "operationId": "VaultsUpdate",
         "parameters": [
           {
@@ -16634,12 +17155,15 @@
         "summary": "Update",
         "tags": [
           "Vaults"
+        ],
+        "x-required-scopes": [
+          "vaults:write"
         ]
       }
     },
     "/vaults/{id}/secrets": {
       "get": {
-        "description": "Get Secrets by Vault ID\n",
+        "description": "Get Secrets by Vault ID\n\n**Required scopes:** `vaults:read`\n",
         "operationId": "VaultsGetSecretsByVault",
         "parameters": [
           {
@@ -16692,6 +17216,9 @@
         "summary": "GetSecretsByVault",
         "tags": [
           "Vaults"
+        ],
+        "x-required-scopes": [
+          "vaults:read"
         ]
       }
     }
