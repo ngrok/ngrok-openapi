@@ -80,9 +80,9 @@ paths:
       summary: Create
       description: >
         Create a new access token. The token value is returned only in this response and can't be retrieved later. If you lose it, create a new token.
-      x-mint:
-        content: |
-          **Required scopes:** `credentials:write`
+
+
+        **Required scopes:** `credentials:write`
       tags:
         - PersonalAccessTokens
       operationId: PersonalAccessTokensCreate
@@ -111,9 +111,9 @@ paths:
       summary: List
       description: >
         List all access tokens for this account
-      x-mint:
-        content: |
-          **Required scopes:** `credentials:read`
+
+
+        **Required scopes:** `credentials:read`
       tags:
         - PersonalAccessTokens
       operationId: PersonalAccessTokensList
@@ -161,9 +161,9 @@ paths:
       summary: Delete
       description: >
         Delete an access token by ID. The token stops working within about two minutes and disappears from Get/List, but is not permanently removed -- it may be restored by an ngrok operator as part of a support request.
-      x-mint:
-        content: |
-          **Required scopes:** `credentials:write`
+
+
+        **Required scopes:** `credentials:write`
       tags:
         - PersonalAccessTokens
       operationId: PersonalAccessTokensDelete
@@ -190,9 +190,9 @@ paths:
       summary: Get
       description: >
         Get an access token by ID.
-      x-mint:
-        content: |
-          **Required scopes:** `credentials:read`
+
+
+        **Required scopes:** `credentials:read`
       tags:
         - PersonalAccessTokens
       operationId: PersonalAccessTokensGet
@@ -223,9 +223,9 @@ paths:
       summary: Update
       description: >
         Update the description or scopes of an access token by ID.
-      x-mint:
-        content: |
-          **Required scopes:** `credentials:read`, `credentials:write`
+
+
+        **Required scopes:** `credentials:read`, `credentials:write`
       tags:
         - PersonalAccessTokens
       operationId: PersonalAccessTokensUpdate
@@ -263,9 +263,9 @@ paths:
       summary: Revoke
       description: >
         Revoke an access token by ID. The token stops working within about two minutes. Unlike Delete, a revoked token remains visible in Get/List responses.
-      x-mint:
-        content: |
-          **Required scopes:** `credentials:write`
+
+
+        **Required scopes:** `credentials:write`
       tags:
         - PersonalAccessTokens
       operationId: PersonalAccessTokensRevoke
@@ -298,9 +298,9 @@ paths:
       summary: Create
       description: >
         Create a new Agent Ingress. The ngrok agent can be configured to connect to ngrok via the new set of addresses on the returned Agent Ingress.
-      x-mint:
-        content: |
-          **Required scopes:** `agent-ingresses:write`
+
+
+        **Required scopes:** `agent-ingresses:write`
       tags:
         - AgentIngresses
       operationId: AgentIngressesCreate
@@ -374,9 +374,9 @@ paths:
       summary: Delete
       description: >
         Delete an Agent Ingress by ID
-      x-mint:
-        content: |
-          **Required scopes:** `agent-ingresses:write`
+
+
+        **Required scopes:** `agent-ingresses:write`
       tags:
         - AgentIngresses
       operationId: AgentIngressesDelete
@@ -431,9 +431,9 @@ paths:
       summary: Update
       description: >
         Update attributes of an Agent Ingress by ID.
-      x-mint:
-        content: |
-          **Required scopes:** `agent-ingresses:write`
+
+
+        **Required scopes:** `agent-ingresses:write`
       tags:
         - AgentIngresses
       operationId: AgentIngressesUpdate
@@ -494,9 +494,9 @@ paths:
       summary: List
       description: >
         List all API keys owned by this account
-      x-mint:
-        content: |
-          **Required scopes:** `api-keys:read`
+
+
+        **Required scopes:** `api-keys:read`
       tags:
         - APIKeys
       operationId: ApiKeysList
@@ -544,9 +544,9 @@ paths:
       summary: Delete
       description: >
         Delete an API key by ID
-      x-mint:
-        content: |
-          **Required scopes:** `api-keys:write`
+
+
+        **Required scopes:** `api-keys:write`
       tags:
         - APIKeys
       operationId: ApiKeysDelete
@@ -601,9 +601,9 @@ paths:
       summary: Update
       description: >
         Update attributes of an API key by ID.
-      x-mint:
-        content: |
-          **Required scopes:** `api-keys:write`
+
+
+        **Required scopes:** `api-keys:write`
       tags:
         - APIKeys
       operationId: ApiKeysUpdate
@@ -670,9 +670,9 @@ paths:
       summary: Get
       description: >
         Get an application session by ID.
-      x-mint:
-        content: |
-          **Required scopes:** `app-sessions:read`
+
+
+        **Required scopes:** `app-sessions:read`
       tags:
         - ApplicationSessions
       operationId: ApplicationSessionsGet
@@ -703,9 +703,9 @@ paths:
       summary: Delete
       description: >
         Delete an application session by ID.
-      x-mint:
-        content: |
-          **Required scopes:** `app-sessions:read`, `app-sessions:write`
+
+
+        **Required scopes:** `app-sessions:read`, `app-sessions:write`
       tags:
         - ApplicationSessions
       operationId: ApplicationSessionsDelete
@@ -734,9 +734,9 @@ paths:
       summary: List
       description: >
         List all application users for this account.
-      x-mint:
-        content: |
-          **Required scopes:** `app-users:read`
+
+
+        **Required scopes:** `app-users:read`
       tags:
         - ApplicationUsers
       operationId: ApplicationUsersList
@@ -771,9 +771,9 @@ paths:
       summary: Get
       description: >
         Get an application user by ID.
-      x-mint:
-        content: |
-          **Required scopes:** `app-users:read`
+
+
+        **Required scopes:** `app-users:read`
       tags:
         - ApplicationUsers
       operationId: ApplicationUsersGet
@@ -804,9 +804,9 @@ paths:
       summary: Delete
       description: >
         Delete an application user by ID.
-      x-mint:
-        content: |
-          **Required scopes:** `app-users:read`, `app-users:write`
+
+
+        **Required scopes:** `app-users:read`, `app-users:write`
       tags:
         - ApplicationUsers
       operationId: ApplicationUsersDelete
@@ -835,9 +835,9 @@ paths:
       summary: List
       description: >
         List all online tunnel sessions running on this account.
-      x-mint:
-        content: |
-          **Required scopes:** `tunnel-sessions:read`
+
+
+        **Required scopes:** `tunnel-sessions:read`
       tags:
         - TunnelSessions
       operationId: TunnelSessionsList
@@ -885,9 +885,9 @@ paths:
       summary: Get
       description: >
         Get the detailed status of a tunnel session by ID
-      x-mint:
-        content: |
-          **Required scopes:** `tunnel-sessions:read`
+
+
+        **Required scopes:** `tunnel-sessions:read`
       tags:
         - TunnelSessions
       operationId: TunnelSessionsGet
@@ -919,9 +919,9 @@ paths:
       summary: Restart
       description: >
         Issues a command instructing the ngrok agent to restart. The agent restarts itself by calling exec() on platforms that support it. This operation is notably not supported on Windows. When an agent restarts, it reconnects with a new tunnel session ID.
-      x-mint:
-        content: |
-          **Required scopes:** `tunnel-sessions:manage`, `tunnel-sessions:read`
+
+
+        **Required scopes:** `tunnel-sessions:manage`, `tunnel-sessions:read`
       tags:
         - TunnelSessions
       operationId: TunnelSessionsRestart
@@ -955,9 +955,9 @@ paths:
       summary: Stop
       description: >
         Issues a command instructing the ngrok agent that started this tunnel session to exit.
-      x-mint:
-        content: |
-          **Required scopes:** `tunnel-sessions:manage`, `tunnel-sessions:read`
+
+
+        **Required scopes:** `tunnel-sessions:manage`, `tunnel-sessions:read`
       tags:
         - TunnelSessions
       operationId: TunnelSessionsStop
@@ -991,9 +991,9 @@ paths:
       summary: Update
       description: >
         Issues a command instructing the ngrok agent to update itself to the latest version. After this call completes successfully, the ngrok agent will be in the update process. A caller should wait some amount of time to allow the update to complete (at least 10 seconds) before making a call to the Restart endpoint to request that the agent restart itself to start using the new code. This call will never update an ngrok agent to a new major version which could cause breaking compatibility issues. If you wish to update to a new major version, that must be done manually. Still, please be aware that updating your ngrok agent could break your integration. This call will fail in any of the following circumstances: there is no update available the ngrok agent's configuration disabled update checks the agent is currently in process of updating the agent has already successfully updated but has not yet been restarted
-      x-mint:
-        content: |
-          **Required scopes:** `tunnel-sessions:manage`, `tunnel-sessions:read`
+
+
+        **Required scopes:** `tunnel-sessions:manage`, `tunnel-sessions:read`
       tags:
         - TunnelSessions
       operationId: TunnelSessionsUpdate
@@ -1025,9 +1025,9 @@ paths:
       summary: Create
       description: >
         Create a new Failover backend
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+
+
+        **Required scopes:** `endpoints:write`
       tags:
         - FailoverBackends
       operationId: FailoverBackendsCreate
@@ -1088,9 +1088,9 @@ paths:
       summary: Delete
       description: >
         Delete a Failover backend by ID.
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+
+
+        **Required scopes:** `endpoints:write`
       tags:
         - FailoverBackends
       operationId: FailoverBackendsDelete
@@ -1145,9 +1145,9 @@ paths:
       summary: Update
       description: >
         Update Failover backend by ID
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+
+
+        **Required scopes:** `endpoints:write`
       tags:
         - FailoverBackends
       operationId: FailoverBackendsUpdate
@@ -1180,9 +1180,8 @@ paths:
   /backends/http_response:
     post:
       summary: Create
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - HTTPResponseBackends
       operationId: HttpResponseBackendsCreate
@@ -1237,9 +1236,8 @@ paths:
   /backends/http_response/{id}:
     delete:
       summary: Delete
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - HTTPResponseBackends
       operationId: HttpResponseBackendsDelete
@@ -1288,9 +1286,8 @@ paths:
           $ref: "#/components/responses/Error"
     patch:
       summary: Update
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - HTTPResponseBackends
       operationId: HttpResponseBackendsUpdate
@@ -1324,9 +1321,9 @@ paths:
       summary: Create
       description: >
         Create a new static backend
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+
+
+        **Required scopes:** `endpoints:write`
       tags:
         - StaticBackends
       operationId: StaticBackendsCreate
@@ -1387,9 +1384,9 @@ paths:
       summary: Delete
       description: >
         Delete a static backend by ID.
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+
+
+        **Required scopes:** `endpoints:write`
       tags:
         - StaticBackends
       operationId: StaticBackendsDelete
@@ -1444,9 +1441,9 @@ paths:
       summary: Update
       description: >
         Update static backend by ID
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+
+
+        **Required scopes:** `endpoints:write`
       tags:
         - StaticBackends
       operationId: StaticBackendsUpdate
@@ -1481,9 +1478,9 @@ paths:
       summary: Create
       description: >
         Create a new TunnelGroup backend
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`, `tunnels:read`
+
+
+        **Required scopes:** `endpoints:write`, `tunnels:read`
       tags:
         - TunnelGroupBackends
       operationId: TunnelGroupBackendsCreate
@@ -1513,9 +1510,9 @@ paths:
       summary: List
       description: >
         List all TunnelGroup backends on this account
-      x-mint:
-        content: |
-          **Required scopes:** `tunnels:read`
+
+
+        **Required scopes:** `tunnels:read`
       tags:
         - TunnelGroupBackends
       operationId: TunnelGroupBackendsList
@@ -1550,9 +1547,9 @@ paths:
       summary: Delete
       description: >
         Delete a TunnelGroup backend by ID.
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+
+
+        **Required scopes:** `endpoints:write`
       tags:
         - TunnelGroupBackends
       operationId: TunnelGroupBackendsDelete
@@ -1579,9 +1576,9 @@ paths:
       summary: Get
       description: >
         Get detailed information about a TunnelGroup backend by ID
-      x-mint:
-        content: |
-          **Required scopes:** `tunnels:read`
+
+
+        **Required scopes:** `tunnels:read`
       tags:
         - TunnelGroupBackends
       operationId: TunnelGroupBackendsGet
@@ -1612,9 +1609,9 @@ paths:
       summary: Update
       description: >
         Update TunnelGroup backend by ID
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`, `tunnels:read`
+
+
+        **Required scopes:** `endpoints:write`, `tunnels:read`
       tags:
         - TunnelGroupBackends
       operationId: TunnelGroupBackendsUpdate
@@ -1650,9 +1647,9 @@ paths:
       summary: Create
       description: >
         Create a new Weighted backend
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+
+
+        **Required scopes:** `endpoints:write`
       tags:
         - WeightedBackends
       operationId: WeightedBackendsCreate
@@ -1713,9 +1710,9 @@ paths:
       summary: Delete
       description: >
         Delete a Weighted backend by ID.
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+
+
+        **Required scopes:** `endpoints:write`
       tags:
         - WeightedBackends
       operationId: WeightedBackendsDelete
@@ -1770,9 +1767,9 @@ paths:
       summary: Update
       description: >
         Update Weighted backend by ID
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+
+
+        **Required scopes:** `endpoints:write`
       tags:
         - WeightedBackends
       operationId: WeightedBackendsUpdate
@@ -1807,9 +1804,9 @@ paths:
       summary: Create
       description: >
         Create a new bot user
-      x-mint:
-        content: |
-          **Required scopes:** `service-users:write`
+
+
+        **Required scopes:** `service-users:write`
       tags:
         - BotUsers
       operationId: BotUsersCreate
@@ -1838,9 +1835,9 @@ paths:
       summary: List
       description: >
         List all bot users in this account.
-      x-mint:
-        content: |
-          **Required scopes:** `service-users:read`
+
+
+        **Required scopes:** `service-users:read`
       tags:
         - BotUsers
       operationId: BotUsersList
@@ -1927,9 +1924,9 @@ paths:
       summary: Update
       description: >
         Update attributes of a bot user by ID.
-      x-mint:
-        content: |
-          **Required scopes:** `service-users:write`
+
+
+        **Required scopes:** `service-users:write`
       tags:
         - BotUsers
       operationId: BotUsersUpdate
@@ -1964,9 +1961,9 @@ paths:
       summary: Create
       description: >
         Upload a new Certificate Authority
-      x-mint:
-        content: |
-          **Required scopes:** `certificate-authorities:write`
+
+
+        **Required scopes:** `certificate-authorities:write`
       tags:
         - CertificateAuthorities
       operationId: CertificateAuthoritiesCreate
@@ -1995,9 +1992,9 @@ paths:
       summary: List
       description: >
         List all Certificate Authority on this account
-      x-mint:
-        content: |
-          **Required scopes:** `certificate-authorities:read`
+
+
+        **Required scopes:** `certificate-authorities:read`
       tags:
         - CertificateAuthorities
       operationId: CertificateAuthoritiesList
@@ -2045,9 +2042,9 @@ paths:
       summary: Delete
       description: >
         Delete a Certificate Authority
-      x-mint:
-        content: |
-          **Required scopes:** `certificate-authorities:write`
+
+
+        **Required scopes:** `certificate-authorities:write`
       tags:
         - CertificateAuthorities
       operationId: CertificateAuthoritiesDelete
@@ -2102,9 +2099,9 @@ paths:
       summary: Update
       description: >
         Update attributes of a Certificate Authority by ID
-      x-mint:
-        content: |
-          **Required scopes:** `certificate-authorities:write`
+
+
+        **Required scopes:** `certificate-authorities:write`
       tags:
         - CertificateAuthorities
       operationId: CertificateAuthoritiesUpdate
@@ -2165,9 +2162,9 @@ paths:
       summary: List
       description: >
         List all tunnel authtoken credentials on this account
-      x-mint:
-        content: |
-          **Required scopes:** `credentials:read`
+
+
+        **Required scopes:** `credentials:read`
       tags:
         - Credentials
       operationId: CredentialsList
@@ -2215,9 +2212,9 @@ paths:
       summary: Delete
       description: >
         Delete a tunnel authtoken credential by ID
-      x-mint:
-        content: |
-          **Required scopes:** `credentials:write`
+
+
+        **Required scopes:** `credentials:write`
       tags:
         - Credentials
       operationId: CredentialsDelete
@@ -2272,9 +2269,9 @@ paths:
       summary: Update
       description: >
         Update attributes of an tunnel authtoken credential by ID
-      x-mint:
-        content: |
-          **Required scopes:** `credentials:write`
+
+
+        **Required scopes:** `credentials:write`
       tags:
         - Credentials
       operationId: CredentialsUpdate
@@ -2309,9 +2306,9 @@ paths:
       summary: Create
       description: >
         Create an HTTPS Edge Route
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+
+
+        **Required scopes:** `endpoints:write`
       tags:
         - EdgesHTTPSRoutes
       operationId: EdgesHttpsRoutesCreate
@@ -2423,9 +2420,9 @@ paths:
       summary: Delete
       description: >
         Delete an HTTPS Edge Route by ID
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+
+
+        **Required scopes:** `endpoints:write`
       tags:
         - EdgesHTTPSRoutes
       operationId: EdgesHttpsRoutesDelete
@@ -2655,9 +2652,8 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - HTTPSEdgeMutualTLSModule
       operationId: HttpsEdgeMutualTlsModuleDelete
@@ -2735,9 +2731,8 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - HTTPSEdgeTLSTerminationModule
       operationId: HttpsEdgeTlsTerminationModuleDelete
@@ -2827,9 +2822,8 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - EdgeRouteBackendModule
       operationId: EdgeRouteBackendModuleDelete
@@ -2926,9 +2920,8 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - EdgeRouteIPRestrictionModule
       operationId: EdgeRouteIpRestrictionModuleDelete
@@ -3025,9 +3018,8 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - EdgeRouteRequestHeadersModule
       operationId: EdgeRouteRequestHeadersModuleDelete
@@ -3124,9 +3116,8 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - EdgeRouteResponseHeadersModule
       operationId: EdgeRouteResponseHeadersModuleDelete
@@ -3223,9 +3214,8 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - EdgeRouteCompressionModule
       operationId: EdgeRouteCompressionModuleDelete
@@ -3322,9 +3312,8 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - EdgeRouteCircuitBreakerModule
       operationId: EdgeRouteCircuitBreakerModuleDelete
@@ -3421,9 +3410,8 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - EdgeRouteWebhookVerificationModule
       operationId: EdgeRouteWebhookVerificationModuleDelete
@@ -3520,9 +3508,8 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - EdgeRouteOAuthModule
       operationId: EdgeRouteOAuthModuleDelete
@@ -3619,9 +3606,8 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - EdgeRouteSAMLModule
       operationId: EdgeRouteSamlModuleDelete
@@ -3718,9 +3704,8 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - EdgeRouteOIDCModule
       operationId: EdgeRouteOidcModuleDelete
@@ -3817,9 +3802,8 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - EdgeRouteWebsocketTCPConverterModule
       operationId: EdgeRouteWebsocketTcpConverterModuleDelete
@@ -3916,9 +3900,8 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - EdgeRouteUserAgentFilterModule
       operationId: EdgeRouteUserAgentFilterModuleDelete
@@ -4015,9 +3998,8 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - EdgeRouteTrafficPolicyModule
       operationId: EdgeRouteTrafficPolicyModuleDelete
@@ -4246,9 +4228,8 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - TCPEdgeBackendModule
       operationId: TcpEdgeBackendModuleDelete
@@ -4326,9 +4307,8 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - TCPEdgeIPRestrictionModule
       operationId: TcpEdgeIpRestrictionModuleDelete
@@ -4406,9 +4386,8 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - TCPEdgeTrafficPolicyModule
       operationId: TcpEdgeTrafficPolicyModuleDelete
@@ -4630,9 +4609,8 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - TLSEdgeBackendModule
       operationId: TlsEdgeBackendModuleDelete
@@ -4710,9 +4688,8 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - TLSEdgeIPRestrictionModule
       operationId: TlsEdgeIpRestrictionModuleDelete
@@ -4790,9 +4767,8 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - TLSEdgeMutualTLSModule
       operationId: TlsEdgeMutualTlsModuleDelete
@@ -4870,9 +4846,8 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - TLSEdgeTLSTerminationModule
       operationId: TlsEdgeTlsTerminationModuleDelete
@@ -4950,9 +4925,8 @@ paths:
           $ref: "#/components/responses/Error"
     delete:
       summary: Delete
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+      description: >
+        **Required scopes:** `endpoints:write`
       tags:
         - TLSEdgeTrafficPolicyModule
       operationId: TlsEdgeTrafficPolicyModuleDelete
@@ -4979,9 +4953,9 @@ paths:
       summary: Create
       description: >
         Create an endpoint, currently available only for Cloud Endpoints
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`, and `domains:write` when ngrok must reserve a new domain for a public HTTP, HTTPS, or TLS endpoint, because no domain or wildcard reservation on the account covers the hostname
+
+
+        **Required scopes:** `endpoints:write`, and `domains:write` when ngrok must reserve a new domain for a public HTTP, HTTPS, or TLS endpoint, because no domain or wildcard reservation on the account covers the hostname
       tags:
         - Endpoints
       operationId: EndpointsCreate
@@ -5013,9 +4987,9 @@ paths:
       summary: List
       description: >
         List all active endpoints on the account
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:read`
+
+
+        **Required scopes:** `endpoints:read`
       tags:
         - Endpoints
       operationId: EndpointsList
@@ -5063,9 +5037,9 @@ paths:
       summary: Get
       description: >
         Get the status of an endpoint by ID
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:read`
+
+
+        **Required scopes:** `endpoints:read`
       tags:
         - Endpoints
       operationId: EndpointsGet
@@ -5096,9 +5070,9 @@ paths:
       summary: Update
       description: >
         Update an Endpoint by ID, currently available only for Cloud Endpoints
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`, and `domains:write` when ngrok must reserve a new domain for a public HTTP, HTTPS, or TLS endpoint, because no domain or wildcard reservation on the account covers the hostname
+
+
+        **Required scopes:** `endpoints:write`, and `domains:write` when ngrok must reserve a new domain for a public HTTP, HTTPS, or TLS endpoint, because no domain or wildcard reservation on the account covers the hostname
       tags:
         - Endpoints
       operationId: EndpointsUpdate
@@ -5137,9 +5111,9 @@ paths:
       summary: Delete
       description: >
         Delete an Endpoint by ID, currently available only for Cloud Endpoints
-      x-mint:
-        content: |
-          **Required scopes:** `endpoints:write`
+
+
+        **Required scopes:** `endpoints:write`
       tags:
         - Endpoints
       operationId: EndpointsDelete
@@ -5167,9 +5141,9 @@ paths:
       summary: Create
       description: >
         Create a new Event Destination. It will not apply to anything until it is associated with an Event Subscription.
-      x-mint:
-        content: |
-          **Required scopes:** `events:write`
+
+
+        **Required scopes:** `events:write`
       tags:
         - EventDestinations
       operationId: EventDestinationsCreate
@@ -5198,9 +5172,9 @@ paths:
       summary: List
       description: >
         List all Event Destinations on this account.
-      x-mint:
-        content: |
-          **Required scopes:** `events:read`
+
+
+        **Required scopes:** `events:read`
       tags:
         - EventDestinations
       operationId: EventDestinationsList
@@ -5248,9 +5222,9 @@ paths:
       summary: Delete
       description: >
         Delete an Event Destination. If the Event Destination is still referenced by an Event Subscription.
-      x-mint:
-        content: |
-          **Required scopes:** `events:read`, `events:write`
+
+
+        **Required scopes:** `events:read`, `events:write`
       tags:
         - EventDestinations
       operationId: EventDestinationsDelete
@@ -5278,9 +5252,9 @@ paths:
       summary: Get
       description: >
         Get detailed information about an Event Destination by ID.
-      x-mint:
-        content: |
-          **Required scopes:** `events:read`
+
+
+        **Required scopes:** `events:read`
       tags:
         - EventDestinations
       operationId: EventDestinationsGet
@@ -5311,9 +5285,9 @@ paths:
       summary: Update
       description: >
         Update attributes of an Event Destination.
-      x-mint:
-        content: |
-          **Required scopes:** `events:read`, `events:write`
+
+
+        **Required scopes:** `events:read`, `events:write`
       tags:
         - EventDestinations
       operationId: EventDestinationsUpdate
@@ -5351,9 +5325,9 @@ paths:
       summary: Create
       description: >
         Create an Event Subscription.
-      x-mint:
-        content: |
-          **Required scopes:** `events:write`
+
+
+        **Required scopes:** `events:write`
       tags:
         - EventSubscriptions
       operationId: EventSubscriptionsCreate
@@ -5382,9 +5356,9 @@ paths:
       summary: List
       description: >
         List this Account's Event Subscriptions.
-      x-mint:
-        content: |
-          **Required scopes:** `events:read`
+
+
+        **Required scopes:** `events:read`
       tags:
         - EventSubscriptions
       operationId: EventSubscriptionsList
@@ -5432,9 +5406,9 @@ paths:
       summary: Delete
       description: >
         Delete an Event Subscription.
-      x-mint:
-        content: |
-          **Required scopes:** `events:read`, `events:write`
+
+
+        **Required scopes:** `events:read`, `events:write`
       tags:
         - EventSubscriptions
       operationId: EventSubscriptionsDelete
@@ -5462,9 +5436,9 @@ paths:
       summary: Get
       description: >
         Get an Event Subscription by ID.
-      x-mint:
-        content: |
-          **Required scopes:** `events:read`
+
+
+        **Required scopes:** `events:read`
       tags:
         - EventSubscriptions
       operationId: EventSubscriptionsGet
@@ -5495,9 +5469,9 @@ paths:
       summary: Update
       description: >
         Update an Event Subscription.
-      x-mint:
-        content: |
-          **Required scopes:** `events:read`, `events:write`
+
+
+        **Required scopes:** `events:read`, `events:write`
       tags:
         - EventSubscriptions
       operationId: EventSubscriptionsUpdate
@@ -5535,9 +5509,9 @@ paths:
       summary: Create
       description: >
         Add an additional type for which this event subscription will trigger
-      x-mint:
-        content: |
-          **Required scopes:** `events:write`
+
+
+        **Required scopes:** `events:write`
       tags:
         - EventSources
       operationId: EventSourcesCreate
@@ -5573,9 +5547,9 @@ paths:
       summary: List
       description: >
         List the types for which this event subscription will trigger
-      x-mint:
-        content: |
-          **Required scopes:** `events:read`
+
+
+        **Required scopes:** `events:read`
       tags:
         - EventSources
       operationId: EventSourcesList
@@ -5607,9 +5581,9 @@ paths:
       summary: Delete
       description: >
         Remove a type for which this event subscription will trigger
-      x-mint:
-        content: |
-          **Required scopes:** `events:write`
+
+
+        **Required scopes:** `events:write`
       tags:
         - EventSources
       operationId: EventSourcesDelete
@@ -5643,9 +5617,9 @@ paths:
       summary: Get
       description: >
         Get the details for a given type that triggers for the given event subscription
-      x-mint:
-        content: |
-          **Required scopes:** `events:read`
+
+
+        **Required scopes:** `events:read`
       tags:
         - EventSources
       operationId: EventSourcesGet
@@ -5683,9 +5657,9 @@ paths:
       summary: Update
       description: >
         Update the type for which this event subscription will trigger
-      x-mint:
-        content: |
-          **Required scopes:** `events:write`
+
+
+        **Required scopes:** `events:write`
       tags:
         - EventSources
       operationId: EventSourcesUpdate
@@ -5729,9 +5703,9 @@ paths:
       summary: Create
       description: >
         Create a new IP policy. It will not apply to any traffic until you associate to a traffic source via an endpoint configuration or IP restriction.
-      x-mint:
-        content: |
-          **Required scopes:** `ip-policies:write`
+
+
+        **Required scopes:** `ip-policies:write`
       tags:
         - IPPolicies
       operationId: IpPoliciesCreate
@@ -5760,9 +5734,9 @@ paths:
       summary: List
       description: >
         List all IP policies on this account
-      x-mint:
-        content: |
-          **Required scopes:** `ip-policies:read`
+
+
+        **Required scopes:** `ip-policies:read`
       tags:
         - IPPolicies
       operationId: IpPoliciesList
@@ -5810,9 +5784,9 @@ paths:
       summary: Delete
       description: >
         Delete an IP policy. If the IP policy is referenced by another object for the purposes of traffic restriction it will be treated as if the IP policy remains but has zero rules.
-      x-mint:
-        content: |
-          **Required scopes:** `ip-policies:read`, `ip-policies:write`
+
+
+        **Required scopes:** `ip-policies:read`, `ip-policies:write`
       tags:
         - IPPolicies
       operationId: IpPoliciesDelete
@@ -5840,9 +5814,9 @@ paths:
       summary: Get
       description: >
         Get detailed information about an IP policy by ID.
-      x-mint:
-        content: |
-          **Required scopes:** `ip-policies:read`
+
+
+        **Required scopes:** `ip-policies:read`
       tags:
         - IPPolicies
       operationId: IpPoliciesGet
@@ -5873,9 +5847,9 @@ paths:
       summary: Update
       description: >
         Update attributes of an IP policy by ID
-      x-mint:
-        content: |
-          **Required scopes:** `ip-policies:read`, `ip-policies:write`
+
+
+        **Required scopes:** `ip-policies:read`, `ip-policies:write`
       tags:
         - IPPolicies
       operationId: IpPoliciesUpdate
@@ -5911,9 +5885,9 @@ paths:
       summary: Create
       description: >
         Create a new IP policy rule attached to an IP Policy.
-      x-mint:
-        content: |
-          **Required scopes:** `ip-policies:write`
+
+
+        **Required scopes:** `ip-policies:write`
       tags:
         - IPPolicyRules
       operationId: IpPolicyRulesCreate
@@ -5942,9 +5916,9 @@ paths:
       summary: List
       description: >
         List all IP policy rules on this account
-      x-mint:
-        content: |
-          **Required scopes:** `ip-policies:read`
+
+
+        **Required scopes:** `ip-policies:read`
       tags:
         - IPPolicyRules
       operationId: IpPolicyRulesList
@@ -5992,9 +5966,9 @@ paths:
       summary: Delete
       description: >
         Delete an IP policy rule.
-      x-mint:
-        content: |
-          **Required scopes:** `ip-policies:read`, `ip-policies:write`
+
+
+        **Required scopes:** `ip-policies:read`, `ip-policies:write`
       tags:
         - IPPolicyRules
       operationId: IpPolicyRulesDelete
@@ -6022,9 +5996,9 @@ paths:
       summary: Get
       description: >
         Get detailed information about an IP policy rule by ID.
-      x-mint:
-        content: |
-          **Required scopes:** `ip-policies:read`
+
+
+        **Required scopes:** `ip-policies:read`
       tags:
         - IPPolicyRules
       operationId: IpPolicyRulesGet
@@ -6055,9 +6029,9 @@ paths:
       summary: Update
       description: >
         Update attributes of an IP policy rule by ID
-      x-mint:
-        content: |
-          **Required scopes:** `ip-policies:read`, `ip-policies:write`
+
+
+        **Required scopes:** `ip-policies:read`, `ip-policies:write`
       tags:
         - IPPolicyRules
       operationId: IpPolicyRulesUpdate
@@ -6093,9 +6067,9 @@ paths:
       summary: Create
       description: >
         Create a new IP restriction
-      x-mint:
-        content: |
-          **Required scopes:** `ip-restrictions:write`
+
+
+        **Required scopes:** `ip-restrictions:write`
       tags:
         - IPRestrictions
       operationId: IpRestrictionsCreate
@@ -6169,9 +6143,9 @@ paths:
       summary: Delete
       description: >
         Delete an IP restriction
-      x-mint:
-        content: |
-          **Required scopes:** `ip-restrictions:read`, `ip-restrictions:write`
+
+
+        **Required scopes:** `ip-restrictions:read`, `ip-restrictions:write`
       tags:
         - IPRestrictions
       operationId: IpRestrictionsDelete
@@ -6199,9 +6173,9 @@ paths:
       summary: Get
       description: >
         Get detailed information about an IP restriction
-      x-mint:
-        content: |
-          **Required scopes:** `ip-restrictions:read`
+
+
+        **Required scopes:** `ip-restrictions:read`
       tags:
         - IPRestrictions
       operationId: IpRestrictionsGet
@@ -6232,9 +6206,9 @@ paths:
       summary: Update
       description: >
         Update attributes of an IP restriction by ID
-      x-mint:
-        content: |
-          **Required scopes:** `ip-restrictions:read`, `ip-restrictions:write`
+
+
+        **Required scopes:** `ip-restrictions:read`, `ip-restrictions:write`
       tags:
         - IPRestrictions
       operationId: IpRestrictionsUpdate
@@ -6270,9 +6244,9 @@ paths:
       summary: Create
       description: >
         Create a new reserved address.
-      x-mint:
-        content: |
-          **Required scopes:** `tcp-addrs:write`
+
+
+        **Required scopes:** `tcp-addrs:write`
       tags:
         - ReservedAddrs
       operationId: ReservedAddrsCreate
@@ -6301,9 +6275,9 @@ paths:
       summary: List
       description: >
         List all reserved addresses on this account.
-      x-mint:
-        content: |
-          **Required scopes:** `tcp-addrs:read`
+
+
+        **Required scopes:** `tcp-addrs:read`
       tags:
         - ReservedAddrs
       operationId: ReservedAddrsList
@@ -6351,9 +6325,9 @@ paths:
       summary: Delete
       description: >
         Delete a reserved address.
-      x-mint:
-        content: |
-          **Required scopes:** `tcp-addrs:read`, `tcp-addrs:write`
+
+
+        **Required scopes:** `tcp-addrs:read`, `tcp-addrs:write`
       tags:
         - ReservedAddrs
       operationId: ReservedAddrsDelete
@@ -6381,9 +6355,9 @@ paths:
       summary: Get
       description: >
         Get the details of a reserved address.
-      x-mint:
-        content: |
-          **Required scopes:** `tcp-addrs:read`
+
+
+        **Required scopes:** `tcp-addrs:read`
       tags:
         - ReservedAddrs
       operationId: ReservedAddrsGet
@@ -6414,9 +6388,9 @@ paths:
       summary: Update
       description: >
         Update the attributes of a reserved address.
-      x-mint:
-        content: |
-          **Required scopes:** `tcp-addrs:read`, `tcp-addrs:write`
+
+
+        **Required scopes:** `tcp-addrs:read`, `tcp-addrs:write`
       tags:
         - ReservedAddrs
       operationId: ReservedAddrsUpdate
@@ -6452,9 +6426,9 @@ paths:
       summary: Create
       description: >
         Create a new reserved domain.
-      x-mint:
-        content: |
-          **Required scopes:** `domains:write`
+
+
+        **Required scopes:** `domains:write`
       tags:
         - ReservedDomains
       operationId: ReservedDomainsCreate
@@ -6483,9 +6457,9 @@ paths:
       summary: List
       description: >
         List all reserved domains on this account.
-      x-mint:
-        content: |
-          **Required scopes:** `domains:read`
+
+
+        **Required scopes:** `domains:read`
       tags:
         - ReservedDomains
       operationId: ReservedDomainsList
@@ -6533,9 +6507,9 @@ paths:
       summary: Delete
       description: >
         Delete a reserved domain.
-      x-mint:
-        content: |
-          **Required scopes:** `domains:read`, `domains:write`
+
+
+        **Required scopes:** `domains:read`, `domains:write`
       tags:
         - ReservedDomains
       operationId: ReservedDomainsDelete
@@ -6563,9 +6537,9 @@ paths:
       summary: Get
       description: >
         Get the details of a reserved domain.
-      x-mint:
-        content: |
-          **Required scopes:** `domains:read`
+
+
+        **Required scopes:** `domains:read`
       tags:
         - ReservedDomains
       operationId: ReservedDomainsGet
@@ -6596,9 +6570,9 @@ paths:
       summary: Update
       description: >
         Update the attributes of a reserved domain.
-      x-mint:
-        content: |
-          **Required scopes:** `domains:read`, `domains:write`
+
+
+        **Required scopes:** `domains:read`, `domains:write`
       tags:
         - ReservedDomains
       operationId: ReservedDomainsUpdate
@@ -6634,9 +6608,9 @@ paths:
       summary: DeleteCertificate
       description: >
         Detach the certificate attached to a reserved domain.
-      x-mint:
-        content: |
-          **Required scopes:** `domains:read`, `domains:write`
+
+
+        **Required scopes:** `domains:read`, `domains:write`
       tags:
         - ReservedDomains
       operationId: ReservedDomainsDeleteCertificate
@@ -6665,9 +6639,9 @@ paths:
       summary: DeleteCertificateManagementPolicy
       description: >
         Detach the certificate management policy attached to a reserved domain.
-      x-mint:
-        content: |
-          **Required scopes:** `domains:read`, `domains:write`
+
+
+        **Required scopes:** `domains:read`, `domains:write`
       tags:
         - ReservedDomains
       operationId: ReservedDomainsDeleteCertificateManagementPolicy
@@ -6696,9 +6670,9 @@ paths:
       summary: Create
       description: >
         Create a new Secret
-      x-mint:
-        content: |
-          **Required scopes:** `vaults:write`
+
+
+        **Required scopes:** `vaults:write`
       tags:
         - Secrets
       operationId: SecretsCreate
@@ -6727,9 +6701,9 @@ paths:
       summary: List
       description: >
         List all Secrets owned by account
-      x-mint:
-        content: |
-          **Required scopes:** `vaults:read`
+
+
+        **Required scopes:** `vaults:read`
       tags:
         - Secrets
       operationId: SecretsList
@@ -6777,9 +6751,9 @@ paths:
       summary: Update
       description: >
         Update an existing Secret by ID
-      x-mint:
-        content: |
-          **Required scopes:** `vaults:write`
+
+
+        **Required scopes:** `vaults:write`
       tags:
         - Secrets
       operationId: SecretsUpdate
@@ -6815,9 +6789,9 @@ paths:
       summary: Delete
       description: >
         Delete a Secret
-      x-mint:
-        content: |
-          **Required scopes:** `vaults:write`
+
+
+        **Required scopes:** `vaults:write`
       tags:
         - Secrets
       operationId: SecretsDelete
@@ -6873,9 +6847,9 @@ paths:
       summary: Create
       description: >
         Create a new service user
-      x-mint:
-        content: |
-          **Required scopes:** `service-users:write`
+
+
+        **Required scopes:** `service-users:write`
       tags:
         - ServiceUsers
       operationId: ServiceUsersCreate
@@ -6904,9 +6878,9 @@ paths:
       summary: List
       description: >
         List all service users in this account.
-      x-mint:
-        content: |
-          **Required scopes:** `service-users:read`
+
+
+        **Required scopes:** `service-users:read`
       tags:
         - ServiceUsers
       operationId: ServiceUsersList
@@ -7006,9 +6980,9 @@ paths:
       summary: Update
       description: >
         Update attributes of a service user by ID.
-      x-mint:
-        content: |
-          **Required scopes:** `service-users:write`
+
+
+        **Required scopes:** `service-users:write`
       tags:
         - ServiceUsers
       operationId: ServiceUsersUpdate
@@ -7043,9 +7017,9 @@ paths:
       summary: Create
       description: >
         Create a new SSH Certificate Authority
-      x-mint:
-        content: |
-          **Required scopes:** `ssh-certificate-authorities:write`
+
+
+        **Required scopes:** `ssh-certificate-authorities:write`
       tags:
         - SSHCertificateAuthorities
       operationId: SshCertificateAuthoritiesCreate
@@ -7074,9 +7048,9 @@ paths:
       summary: List
       description: >
         List all SSH Certificate Authorities on this account
-      x-mint:
-        content: |
-          **Required scopes:** `ssh-certificate-authorities:read`
+
+
+        **Required scopes:** `ssh-certificate-authorities:read`
       tags:
         - SSHCertificateAuthorities
       operationId: SshCertificateAuthoritiesList
@@ -7124,9 +7098,9 @@ paths:
       summary: Delete
       description: >
         Delete an SSH Certificate Authority
-      x-mint:
-        content: |
-          **Required scopes:** `ssh-certificate-authorities:read`, `ssh-certificate-authorities:write`
+
+
+        **Required scopes:** `ssh-certificate-authorities:read`, `ssh-certificate-authorities:write`
       tags:
         - SSHCertificateAuthorities
       operationId: SshCertificateAuthoritiesDelete
@@ -7154,9 +7128,9 @@ paths:
       summary: Get
       description: >
         Get detailed information about an SSH Certificate Authority
-      x-mint:
-        content: |
-          **Required scopes:** `ssh-certificate-authorities:read`
+
+
+        **Required scopes:** `ssh-certificate-authorities:read`
       tags:
         - SSHCertificateAuthorities
       operationId: SshCertificateAuthoritiesGet
@@ -7187,9 +7161,9 @@ paths:
       summary: Update
       description: >
         Update an SSH Certificate Authority
-      x-mint:
-        content: |
-          **Required scopes:** `ssh-certificate-authorities:read`, `ssh-certificate-authorities:write`
+
+
+        **Required scopes:** `ssh-certificate-authorities:read`, `ssh-certificate-authorities:write`
       tags:
         - SSHCertificateAuthorities
       operationId: SshCertificateAuthoritiesUpdate
@@ -7225,9 +7199,9 @@ paths:
       summary: Create
       description: >
         Create a new ssh_credential from an uploaded public SSH key. This ssh credential can be used to start new tunnels via ngrok's SSH gateway.
-      x-mint:
-        content: |
-          **Required scopes:** `ssh-credentials:write`
+
+
+        **Required scopes:** `ssh-credentials:write`
       tags:
         - SSHCredentials
       operationId: SshCredentialsCreate
@@ -7256,9 +7230,9 @@ paths:
       summary: List
       description: >
         List all ssh credentials on this account
-      x-mint:
-        content: |
-          **Required scopes:** `ssh-credentials:read`
+
+
+        **Required scopes:** `ssh-credentials:read`
       tags:
         - SSHCredentials
       operationId: SshCredentialsList
@@ -7306,9 +7280,9 @@ paths:
       summary: Delete
       description: >
         Delete an ssh_credential by ID
-      x-mint:
-        content: |
-          **Required scopes:** `ssh-credentials:write`
+
+
+        **Required scopes:** `ssh-credentials:write`
       tags:
         - SSHCredentials
       operationId: SshCredentialsDelete
@@ -7363,9 +7337,9 @@ paths:
       summary: Update
       description: >
         Update attributes of an ssh_credential by ID
-      x-mint:
-        content: |
-          **Required scopes:** `ssh-credentials:write`
+
+
+        **Required scopes:** `ssh-credentials:write`
       tags:
         - SSHCredentials
       operationId: SshCredentialsUpdate
@@ -7400,9 +7374,9 @@ paths:
       summary: Create
       description: >
         Create a new SSH Host Certificate
-      x-mint:
-        content: |
-          **Required scopes:** `ssh-host-certificates:write`
+
+
+        **Required scopes:** `ssh-host-certificates:write`
       tags:
         - SSHHostCertificates
       operationId: SshHostCertificatesCreate
@@ -7431,9 +7405,9 @@ paths:
       summary: List
       description: >
         List all SSH Host Certificates issued on this account
-      x-mint:
-        content: |
-          **Required scopes:** `ssh-host-certificates:read`
+
+
+        **Required scopes:** `ssh-host-certificates:read`
       tags:
         - SSHHostCertificates
       operationId: SshHostCertificatesList
@@ -7468,9 +7442,9 @@ paths:
       summary: Delete
       description: >
         Delete an SSH Host Certificate
-      x-mint:
-        content: |
-          **Required scopes:** `ssh-host-certificates:read`, `ssh-host-certificates:write`
+
+
+        **Required scopes:** `ssh-host-certificates:read`, `ssh-host-certificates:write`
       tags:
         - SSHHostCertificates
       operationId: SshHostCertificatesDelete
@@ -7498,9 +7472,9 @@ paths:
       summary: Get
       description: >
         Get detailed information about an SSH Host Certificate
-      x-mint:
-        content: |
-          **Required scopes:** `ssh-host-certificates:read`
+
+
+        **Required scopes:** `ssh-host-certificates:read`
       tags:
         - SSHHostCertificates
       operationId: SshHostCertificatesGet
@@ -7531,9 +7505,9 @@ paths:
       summary: Update
       description: >
         Update an SSH Host Certificate
-      x-mint:
-        content: |
-          **Required scopes:** `ssh-host-certificates:read`, `ssh-host-certificates:write`
+
+
+        **Required scopes:** `ssh-host-certificates:read`, `ssh-host-certificates:write`
       tags:
         - SSHHostCertificates
       operationId: SshHostCertificatesUpdate
@@ -7569,9 +7543,9 @@ paths:
       summary: Create
       description: >
         Create a new SSH User Certificate
-      x-mint:
-        content: |
-          **Required scopes:** `ssh-user-certificates:write`
+
+
+        **Required scopes:** `ssh-user-certificates:write`
       tags:
         - SSHUserCertificates
       operationId: SshUserCertificatesCreate
@@ -7600,9 +7574,9 @@ paths:
       summary: List
       description: >
         List all SSH User Certificates issued on this account
-      x-mint:
-        content: |
-          **Required scopes:** `ssh-user-certificates:read`
+
+
+        **Required scopes:** `ssh-user-certificates:read`
       tags:
         - SSHUserCertificates
       operationId: SshUserCertificatesList
@@ -7637,9 +7611,9 @@ paths:
       summary: Delete
       description: >
         Delete an SSH User Certificate
-      x-mint:
-        content: |
-          **Required scopes:** `ssh-user-certificates:read`, `ssh-user-certificates:write`
+
+
+        **Required scopes:** `ssh-user-certificates:read`, `ssh-user-certificates:write`
       tags:
         - SSHUserCertificates
       operationId: SshUserCertificatesDelete
@@ -7667,9 +7641,9 @@ paths:
       summary: Get
       description: >
         Get detailed information about an SSH User Certificate
-      x-mint:
-        content: |
-          **Required scopes:** `ssh-user-certificates:read`
+
+
+        **Required scopes:** `ssh-user-certificates:read`
       tags:
         - SSHUserCertificates
       operationId: SshUserCertificatesGet
@@ -7700,9 +7674,9 @@ paths:
       summary: Update
       description: >
         Update an SSH User Certificate
-      x-mint:
-        content: |
-          **Required scopes:** `ssh-user-certificates:read`, `ssh-user-certificates:write`
+
+
+        **Required scopes:** `ssh-user-certificates:read`, `ssh-user-certificates:write`
       tags:
         - SSHUserCertificates
       operationId: SshUserCertificatesUpdate
@@ -7764,9 +7738,9 @@ paths:
       summary: List
       description: >
         List all TLS certificates on this account
-      x-mint:
-        content: |
-          **Required scopes:** `tls-certificates:read`
+
+
+        **Required scopes:** `tls-certificates:read`
       tags:
         - TLSCertificates
       operationId: TlsCertificatesList
@@ -7866,9 +7840,9 @@ paths:
       summary: Update
       description: >
         Update attributes of a TLS Certificate by ID
-      x-mint:
-        content: |
-          **Required scopes:** `tls-certificates:write`
+
+
+        **Required scopes:** `tls-certificates:write`
       tags:
         - TLSCertificates
       operationId: TlsCertificatesUpdate
@@ -7964,9 +7938,9 @@ paths:
       summary: Create
       description: >
         Create a new Vault
-      x-mint:
-        content: |
-          **Required scopes:** `vaults:write`
+
+
+        **Required scopes:** `vaults:write`
       tags:
         - Vaults
       operationId: VaultsCreate
@@ -7995,9 +7969,9 @@ paths:
       summary: List
       description: >
         List all Vaults owned by account
-      x-mint:
-        content: |
-          **Required scopes:** `vaults:read`
+
+
+        **Required scopes:** `vaults:read`
       tags:
         - Vaults
       operationId: VaultsList
@@ -8045,9 +8019,9 @@ paths:
       summary: Update
       description: >
         Update an existing Vault by ID
-      x-mint:
-        content: |
-          **Required scopes:** `vaults:write`
+
+
+        **Required scopes:** `vaults:write`
       tags:
         - Vaults
       operationId: VaultsUpdate
@@ -8083,9 +8057,9 @@ paths:
       summary: Delete
       description: >
         Delete a Vault
-      x-mint:
-        content: |
-          **Required scopes:** `vaults:write`
+
+
+        **Required scopes:** `vaults:write`
       tags:
         - Vaults
       operationId: VaultsDelete
@@ -8141,9 +8115,9 @@ paths:
       summary: GetSecretsByVault
       description: >
         Get Secrets by Vault ID
-      x-mint:
-        content: |
-          **Required scopes:** `vaults:read`
+
+
+        **Required scopes:** `vaults:read`
       tags:
         - Vaults
       operationId: VaultsGetSecretsByVault
