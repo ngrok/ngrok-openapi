@@ -160,7 +160,7 @@ paths:
     delete:
       summary: Delete
       description: >
-        Delete an access token by ID. The token stops working within about two minutes and disappears from Get/List, but is not permanently removed -- it may be restored by an ngrok operator as part of a support request.
+        Delete an access token by ID. The token stops working within about two minutes and disappears from Get/List, but is not permanently removed -- it may be restored by an ngrok operator as part of a support request. Agents that connected with the token disconnect when it stops working, and they cannot reconnect with it.
 
 
         **Required scopes:** `credentials:write`
@@ -181,7 +181,7 @@ paths:
       responses:
         204:
           description: >
-            Delete an access token by ID. The token stops working within about two minutes and disappears from Get/List, but is not permanently removed -- it may be restored by an ngrok operator as part of a support request.
+            Delete an access token by ID. The token stops working within about two minutes and disappears from Get/List, but is not permanently removed -- it may be restored by an ngrok operator as part of a support request. Agents that connected with the token disconnect when it stops working, and they cannot reconnect with it.
         "4XX":
           $ref: "#/components/responses/Error"
         "5XX":
@@ -262,7 +262,7 @@ paths:
     post:
       summary: Revoke
       description: >
-        Revoke an access token by ID. The token stops working within about two minutes. Unlike Delete, a revoked token remains visible in Get/List responses.
+        Revoke an access token by ID. The token stops working within about two minutes. Unlike Delete, a revoked token remains visible in Get/List responses. Agents that connected with the token disconnect when it stops working, and they cannot reconnect with it.
 
 
         **Required scopes:** `credentials:write`
@@ -288,7 +288,7 @@ paths:
       responses:
         204:
           description: >
-            Revoke an access token by ID. The token stops working within about two minutes. Unlike Delete, a revoked token remains visible in Get/List responses.
+            Revoke an access token by ID. The token stops working within about two minutes. Unlike Delete, a revoked token remains visible in Get/List responses. Agents that connected with the token disconnect when it stops working, and they cannot reconnect with it.
         "4XX":
           $ref: "#/components/responses/Error"
         "5XX":
@@ -8346,6 +8346,12 @@ components:
           type: array
           items:
             type: string
+        acl:
+          description: >
+            optional rules that limit what this token can reach. `bind:` rules limit the endpoints its agent can start. `traffic_policy:deny` stops its agent from setting a traffic policy. The acl doesn't limit the API calls the token's scopes allow.
+          type: array
+          items:
+            type: string
     PersonalAccessToken:
       type: object
       properties:
@@ -8380,6 +8386,12 @@ components:
         scopes:
           description: >
             scopes this token was granted. Effective access is also limited by the owner's current role.
+          type: array
+          items:
+            type: string
+        acl:
+          description: >
+            rules that limit what this token can reach. Empty if the token has no acl.
           type: array
           items:
             type: string
