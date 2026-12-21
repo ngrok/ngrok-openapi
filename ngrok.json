@@ -3645,7 +3645,7 @@
       "PersonalAccessTokenCreate": {
         "properties": {
           "acl": {
-            "description": "optional rules that limit what this token can reach. `bind:` rules limit the endpoints its agent can start. `traffic_policy:deny` stops its agent from setting a traffic policy. The acl doesn't limit the API calls the token's scopes allow.\n",
+            "description": "optional rules that limit what this token can reach. `bind:` rules limit the endpoints its agent can start. `connect:` rules limit the private endpoints it can dial, for example `connect:*.staging.internal`. `traffic_policy:deny` stops its agent from setting a Traffic Policy. The acl doesn't limit the API calls the token's scopes allow.\n",
             "items": {
               "type": "string"
             },
@@ -3691,6 +3691,13 @@
       },
       "PersonalAccessTokenUpdate": {
         "properties": {
+          "acl": {
+            "description": "replaces the token's acl rules. Omit to keep them. An empty list removes the acl.\n",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
           "description": {
             "description": "human-readable description of this token. Optional, max 255 bytes.\n",
             "type": "string"
@@ -6037,7 +6044,7 @@
         ]
       },
       "patch": {
-        "description": "Update the description or scopes of an access token by ID.\n\n**Required scopes:** `credentials:read`, `credentials:write`\n",
+        "description": "Update the description, scopes, or acl of an access token by ID.\n\n**Required scopes:** `credentials:read`, `credentials:write`\n",
         "operationId": "PersonalAccessTokensUpdate",
         "parameters": [
           {
@@ -6071,7 +6078,7 @@
                 }
               }
             },
-            "description": "Update the description or scopes of an access token by ID.\n"
+            "description": "Update the description, scopes, or acl of an access token by ID.\n"
           },
           "4XX": {
             "$ref": "#/components/responses/Error"
